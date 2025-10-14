@@ -30,9 +30,9 @@ export default function ServiceBlock({ icon: Icon, title, description, features,
           ))}
         </ul>
         <Link href="/contact">
-          <Button className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground" data-testid={`button-quote-${title.toLowerCase().replace(/\s+/g, '-')}`}>
+          <button className="inline-flex items-center justify-center min-h-9 px-4 py-2 text-sm font-medium rounded-md bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground transition-colors" data-testid={`button-quote-${title.toLowerCase().replace(/\s+/g, '-')}`}>
             Get a Quote
-          </Button>
+          </button>
         </Link>
       </div>
     </div>

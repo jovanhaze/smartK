@@ -1,0 +1,123 @@
+# Smart Klix Agency Website
+
+## Overview
+
+Smart Klix is a digital services agency website built as a modern, responsive React application. The platform showcases the agency's services including web design, website fixes, business automation, and digital brand services. The site is designed to attract small business clients and convert them into customers through a professional, trust-building online presence.
+
+The application is built with a full-stack TypeScript architecture using React for the frontend, Express for the backend, and PostgreSQL (via Drizzle ORM) for data persistence. The design system is based on Tailwind CSS with shadcn/ui components, following a professional agency aesthetic inspired by modern design leaders like Webflow, Linear, and Vercel.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Framework & Build System:**
+- React 18+ with TypeScript for type safety
+- Vite as the build tool and development server
+- Client-side routing using Wouter (lightweight alternative to React Router)
+- Path aliases configured for clean imports (@/, @shared/, @assets/)
+
+**Component Architecture:**
+- Component-based architecture with reusable UI components
+- Page-level components (HomePage, ServicesPage, AboutPage, ContactPage)
+- Shared layout components (Header, Footer, Hero, CTASection)
+- Business-specific components (ServiceCard, TeamCard, FAQAccordion, ContactForm)
+- shadcn/ui component library for UI primitives (buttons, cards, dialogs, forms)
+- All components are located in `client/src/components/` with example usage in `client/src/components/examples/`
+
+**Design System:**
+- Custom Tailwind configuration with brand-specific color palette
+- HSL-based color system for theme flexibility
+- CSS variables for dynamic theming (light/dark mode support)
+- Typography using Google Fonts: Poppins (headings) and Inter (body)
+- Brand colors: Deep Navy (#0D1B2A), Gold Accent (#F4B400), Cool Gray, Light backgrounds
+- Consistent spacing scale using Tailwind utilities (4, 8, 12, 16, 20, 24, 32)
+- Responsive grid layouts (mobile-first approach)
+
+**State Management:**
+- React Query (TanStack Query) for server state management
+- Custom hooks for UI state (use-toast, use-mobile)
+- Form state managed locally with React hooks
+- Query client configured for API requests with proper error handling
+
+### Backend Architecture
+
+**Server Framework:**
+- Express.js with TypeScript
+- HTTP server creation using Node's built-in http module
+- Middleware for JSON parsing and URL-encoded data
+- Custom request/response logging middleware
+- Session management ready (connect-pg-simple package included)
+
+**Storage Layer:**
+- Dual storage strategy: In-memory (MemStorage) and Database (Drizzle ORM)
+- Storage interface pattern for easy switching between implementations
+- Generic IStorage interface defining CRUD operations
+- Current implementation: MemStorage for development/testing
+- Database schema defined in `shared/schema.ts` using Drizzle ORM
+
+**API Design:**
+- RESTful API architecture (routes prefixed with /api)
+- Routes registered in `server/routes.ts`
+- Centralized error handling middleware
+- Proper HTTP status codes and JSON responses
+
+**Development Setup:**
+- Vite development middleware integrated with Express
+- Hot module replacement (HMR) for development
+- Runtime error overlay for better debugging
+- Replit-specific plugins for development environment
+- Build process: Vite for client, esbuild for server
+
+### Database Design
+
+**ORM & Migration System:**
+- Drizzle ORM for type-safe database operations
+- PostgreSQL as the database (via @neondatabase/serverless)
+- Migration files stored in `./migrations` directory
+- Schema definitions co-located with TypeScript types
+- Drizzle-Zod integration for runtime validation
+
+**Schema Design:**
+- Users table with UUID primary keys
+- Username/password authentication fields
+- Zod schemas for input validation (insertUserSchema)
+- Type inference for Select/Insert operations
+- Database URL configuration via environment variables
+
+### External Dependencies
+
+**UI Component Libraries:**
+- @radix-ui primitives (accordion, dialog, dropdown, navigation, popover, etc.)
+- shadcn/ui component system (pre-configured in components.json)
+- Lucide React for iconography
+- Embla Carousel for carousel functionality
+
+**Development Tools:**
+- Drizzle Kit for database migrations and schema management
+- Replit-specific plugins (cartographer, dev-banner, runtime-error-modal)
+- PostCSS with Tailwind CSS and Autoprefixer
+
+**Form Handling:**
+- React Hook Form with @hookform/resolvers
+- Zod for schema validation
+- Integration with shadcn/ui form components
+
+**Data Fetching:**
+- TanStack React Query for async state management
+- Custom fetch wrapper (apiRequest) with error handling
+- Credentials-included fetch for session management
+
+**Type Safety:**
+- Shared types between client and server via @shared path alias
+- Drizzle-Zod for database schema validation
+- TypeScript strict mode enabled across the project
+
+**Static Assets:**
+- HTML templates from previous static site (attached_assets/)
+- Brand guidelines documented in design_guidelines.md
+- Logo and brand assets referenced in assets/ directory
+- Legacy JavaScript (main.js) and CSS (style.css) available for reference

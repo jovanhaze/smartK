@@ -17,32 +17,33 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <nav className="container mx-auto px-4 h-[70px] flex items-center justify-between">
-        <Link href="/">
-          <a className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1" data-testid="link-home">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-                <span className="text-sidebar-primary font-heading font-bold text-lg">SK</span>
-              </div>
-              <span className="font-heading font-bold text-xl text-foreground">Smart Klix</span>
+        <Link 
+          href="/" 
+          className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1" 
+          data-testid="link-home"
+        >
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
+              <span className="text-sidebar-primary font-heading font-bold text-lg">SK</span>
             </div>
-          </a>
+            <span className="font-heading font-bold text-xl text-foreground">Smart Klix</span>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.path}>
-              <Link href={link.path}>
-                <a
-                  className={`font-medium transition-colors relative pb-1 ${
-                    location === link.path
-                      ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-sidebar-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  data-testid={`link-${link.label.toLowerCase()}`}
-                >
-                  {link.label}
-                </a>
+              <Link 
+                href={link.path}
+                className={`font-medium transition-colors relative pb-1 ${
+                  location === link.path
+                    ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-sidebar-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+                data-testid={`link-${link.label.toLowerCase()}`}
+              >
+                {link.label}
               </Link>
             </li>
           ))}
@@ -65,18 +66,17 @@ export default function Header() {
             <ul className="flex flex-col p-4 gap-2">
               {navLinks.map((link) => (
                 <li key={link.path}>
-                  <Link href={link.path}>
-                    <a
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`block px-4 py-3 rounded-md font-medium transition-colors ${
-                        location === link.path
-                          ? "bg-sidebar-accent text-foreground"
-                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
-                      }`}
-                      data-testid={`link-mobile-${link.label.toLowerCase()}`}
-                    >
-                      {link.label}
-                    </a>
+                  <Link 
+                    href={link.path}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`block px-4 py-3 rounded-md font-medium transition-colors ${
+                      location === link.path
+                        ? "bg-sidebar-accent text-foreground"
+                        : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                    }`}
+                    data-testid={`link-mobile-${link.label.toLowerCase()}`}
+                  >
+                    {link.label}
                   </Link>
                 </li>
               ))}

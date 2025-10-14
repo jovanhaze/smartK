@@ -38,9 +38,9 @@ export default function TeamPreview() {
         </div>
         <div className="text-center">
           <Link href="/about">
-            <Button variant="outline" size="lg" data-testid="button-meet-team">
+            <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors" data-testid="button-meet-team">
               Meet the Full Team
-            </Button>
+            </button>
           </Link>
         </div>
       </div>

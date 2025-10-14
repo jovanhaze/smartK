@@ -19,24 +19,18 @@ export default function Footer() {
             <h4 className="font-heading font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/services">
-                  <a className="text-primary-foreground/80 hover:text-primary-foreground transition-colors" data-testid="link-footer-services">
-                    Services
-                  </a>
+                <Link href="/services" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors" data-testid="link-footer-services">
+                  Services
                 </Link>
               </li>
               <li>
-                <Link href="/about">
-                  <a className="text-primary-foreground/80 hover:text-primary-foreground transition-colors" data-testid="link-footer-about">
-                    About
-                  </a>
+                <Link href="/about" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors" data-testid="link-footer-about">
+                  About
                 </Link>
               </li>
               <li>
-                <Link href="/contact">
-                  <a className="text-primary-foreground/80 hover:text-primary-foreground transition-colors" data-testid="link-footer-contact">
-                    Contact
-                  </a>
+                <Link href="/contact" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors" data-testid="link-footer-contact">
+                  Contact
                 </Link>
               </li>
             </ul>

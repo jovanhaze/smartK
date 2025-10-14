@@ -30,15 +30,15 @@ export default function CTASection({
           </p>
           <div className="flex flex-wrap gap-4 justify-center pt-4">
             <Link href={primaryButtonHref}>
-              <Button size="lg" className="bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground" data-testid="button-cta-primary">
+              <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground transition-colors" data-testid="button-cta-primary">
                 {primaryButtonText}
-              </Button>
+              </button>
             </Link>
             {secondaryButtonText && secondaryButtonHref && (
               <Link href={secondaryButtonHref}>
-                <Button variant="outline" size="lg" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" data-testid="button-cta-secondary">
+                <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md border border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-colors" data-testid="button-cta-secondary">
                   {secondaryButtonText}
-                </Button>
+                </button>
               </Link>
             )}
           </div>
