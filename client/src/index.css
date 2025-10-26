@@ -1046,6 +1046,49 @@
     }
   }
 
+  /* Brand Partner Carousel Animations */
+  .partner-logo {
+    filter: grayscale(100%);
+    opacity: 0.4;
+    color: #6B7280;
+  }
+
+  .partner-logo-container:hover .partner-logo {
+    filter: grayscale(0%);
+    opacity: 1;
+    color: var(--logo-color);
+  }
+
+  .carousel-scroll {
+    animation: carousel-slide 40s linear infinite;
+  }
+
+  .carousel-paused {
+    animation-play-state: paused;
+  }
+
+  @keyframes carousel-slide {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .gold-pulse {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 5px rgba(244, 180, 0, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 15px rgba(244, 180, 0, 0.8);
+    }
+  }
+
   /* Mobile performance optimization - disable animations on small screens */
   @media (max-width: 767px) {
     .node-pulse,
@@ -1114,6 +1157,19 @@
     .cta-particle {
       animation: none;
       opacity: 0;
+    }
+
+    .carousel-scroll {
+      animation: none;
+    }
+
+    .partner-logo {
+      filter: grayscale(0%);
+      opacity: 0.6;
+    }
+
+    .gold-pulse {
+      animation: none;
     }
   }
 
@@ -1201,6 +1257,14 @@
     .cta-particle {
       animation: none;
       opacity: 0;
+    }
+
+    .carousel-scroll {
+      animation: none;
+    }
+
+    .gold-pulse {
+      animation: none;
     }
   }
 }
