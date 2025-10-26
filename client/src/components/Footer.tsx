@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Mail, Globe, Facebook, Instagram, Linkedin } from "lucide-react";
-import logoSvg from "@/assets/smartklix-logo.svg";
+import logoWebp from "@/assets/smartklix-logo.webp";
 
 /**
  * Footer - Light-themed footer with brand, links, and contact information
@@ -17,11 +17,11 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Left Column - Brand */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3 mb-2">
+            <div className="space-y-4 mb-2">
               <img 
-                src={logoSvg} 
+                src={logoWebp} 
                 alt="SmartKlix Logo" 
-                className="w-12 h-12 logo-float"
+                className="w-32 md:w-36 max-w-[160px] h-auto logo-float"
                 data-testid="img-footer-logo"
               />
               <h3 className="font-heading font-bold text-2xl text-card-foreground">
