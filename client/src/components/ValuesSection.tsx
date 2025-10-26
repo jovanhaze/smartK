@@ -20,7 +20,7 @@ export default function ValuesSection() {
   ];
 
   return (
-    <section className="py-20 bg-card">
+    <section id="values-section" className="py-20 bg-card">
       <div className="container mx-auto px-4">
         <h2 className="font-heading font-bold text-4xl text-center text-card-foreground mb-16">
           What Drives Us

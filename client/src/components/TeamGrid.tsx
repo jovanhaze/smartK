@@ -14,7 +14,7 @@ interface TeamGridProps {
 
 export default function TeamGrid({ members }: TeamGridProps) {
   return (
-    <section className="py-20 bg-background">
+    <section id="team-section" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <h2 className="font-heading font-bold text-4xl text-center text-foreground mb-4">
           Meet Our Team

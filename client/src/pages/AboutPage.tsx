@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import PageHeader from "@/components/PageHeader";
+import AboutHero from "@/components/AboutHero";
 import TeamGrid from "@/components/TeamGrid";
 import ValuesSection from "@/components/ValuesSection";
 import CTASection from "@/components/CTASection";
@@ -49,10 +49,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <PageHeader
-        title="Who We Are"
-        description="A team of digital experts passionate about helping small businesses succeed in the digital world."
-      />
+      <AboutHero />
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="font-heading font-bold text-4xl text-center text-foreground mb-12">
