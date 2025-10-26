@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Search, Monitor, Settings, Headphones } from "lucide-react";
+import { Search, Code, Settings, Rocket } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 interface Step {
@@ -17,26 +17,26 @@ export default function ProcessSteps() {
     {
       number: "1",
       icon: Search,
-      title: "Discovery",
-      description: "We analyze your goals and challenges to craft the right digital strategy."
+      title: "Discover",
+      description: "We research and plan with your goals in mind"
     },
     {
       number: "2",
-      icon: Monitor,
-      title: "Strategy",
-      description: "We develop a scalable plan that aligns with your business goals and timeline."
+      icon: Code,
+      title: "Build",
+      description: "We design and develop a custom website"
     },
     {
       number: "3",
       icon: Settings,
-      title: "Implementation",
-      description: "We build and integrate your systems with precision and real-time progress updates."
+      title: "Automate",
+      description: "We integrate AI and automation tools for efficiency"
     },
     {
       number: "4",
-      icon: Headphones,
-      title: "Support",
-      description: "We provide continuous optimization and tech support to keep your systems growing."
+      icon: Rocket,
+      title: "Launch & Grow",
+      description: "We deploy your site and optimize for growth"
     }
   ];
 
@@ -74,7 +74,7 @@ export default function ProcessSteps() {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            How We Work
+            How SmartKlix Delivers Results
           </h2>
           <p 
             className={`text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto leading-relaxed transition-all duration-700 delay-150 ${
@@ -113,10 +113,6 @@ export default function ProcessSteps() {
                     <div className="w-40 h-40 rounded-full bg-[#F4B400] flex items-center justify-center badge-glow-pulse shadow-lg">
                       <Icon className="w-16 h-16 text-white" strokeWidth={1.5} />
                     </div>
-                    {/* Number Badge */}
-                    <div className="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#0D1B2A] text-white flex items-center justify-center font-heading font-bold text-lg shadow-md">
-                      {step.number}
-                    </div>
                   </div>
 
                   {/* Content */}
@@ -149,10 +145,6 @@ export default function ProcessSteps() {
                 <div className="relative mb-4">
                   <div className="w-24 h-24 rounded-full bg-[#F4B400] flex items-center justify-center shadow-lg">
                     <Icon className="w-10 h-10 text-white" strokeWidth={1.5} />
-                  </div>
-                  {/* Number Badge */}
-                  <div className="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-[#0D1B2A] text-white flex items-center justify-center font-heading font-bold text-base shadow-md">
-                    {step.number}
                   </div>
                 </div>
 
