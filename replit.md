@@ -6,6 +6,27 @@ Smart Klix is a digital services agency website built as a modern, responsive Re
 
 The application is built with a full-stack TypeScript architecture using React for the frontend, Express for the backend, and PostgreSQL (via Drizzle ORM) for data persistence. The design system is based on Tailwind CSS with shadcn/ui components, following a professional agency aesthetic inspired by modern design leaders like Webflow, Linear, and Vercel.
 
+## Recent Changes
+
+**October 26, 2025 - Services Page Hero Section**
+- Created new ServicesHero component for Services Page (client/src/components/ServicesHero.tsx)
+- Webflow-quality two-column hero layout with generous 140px vertical spacing
+- Left column: Bold stacked headline "Websites. Automation. Branding." + descriptive subheadline + dual CTAs
+- Right column: Geometric icosahedron sphere visualization (12 vertices, gold wireframe, 3 labeled service pillars)
+- ServicesSphere sub-component with SVG-based wireframe and Framer Motion animations
+- Labeled nodes: "Website Development", "Automation Hub (AI Receptionists, GPT Systems, Integrations)", "Brand Services"
+- Buttons: "Explore Our Services" (scroll to #services) + "Get a Free Consultation" (navigate to /contact)
+- Light gradient background matching homepage design system
+- Responsive: sphere hidden on mobile, text content stacks
+- Replaced old PageHeader component in ServicesPage.tsx
+- Added id="services" to services section for scroll anchor functionality
+
+**Previous Updates**
+- Contact page reorganization: Moved ContactUs component from HomePage to ContactPage
+- ContactPage structure: ContactHero → ContactInfoHours (glassmorphic cards) → ContactUs (form + sphere) → FAQ → Footer
+- HomePage simplified: Removed ContactUs section, now ends with CTA → Footer
+- Both pages use shared FAQAccordion component for consistency
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -25,6 +46,8 @@ Preferred communication style: Simple, everyday language.
 - Page-level components (HomePage, ServicesPage, AboutPage, ContactPage)
 - Shared layout components (Header, Footer, Hero, CTASection)
 - Business-specific components (ServiceCard, TeamCard, FAQAccordion, ContactForm)
+- Hero components: Hero (homepage), ServicesHero (services page with geometric sphere), ContactHero (contact page dark hero)
+- Visualization components: SmartKlixSphere (ContactUs 3D network), ServicesSphere (ServicesHero icosahedron)
 - shadcn/ui component library for UI primitives (buttons, cards, dialogs, forms)
 - All components are located in `client/src/components/` with example usage in `client/src/components/examples/`
 
