@@ -14,7 +14,6 @@ import RocketIcon from "./icons/RocketIcon";
 export default function ServicesPreview() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   const services = [
     {
@@ -39,10 +38,11 @@ export default function ServicesPreview() {
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end start"]
+    offset: ["start end", "end start"],
+    layoutEffect: false
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "2%"]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 20]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -75,7 +75,7 @@ export default function ServicesPreview() {
         }}
       />
       
-      <div ref={containerRef} className="container mx-auto px-4 max-w-[1200px]">
+      <div className="container mx-auto px-4 max-w-[1200px] relative">
         <div className="text-center mb-16">
           <motion.h2 
             className="font-heading font-bold text-4xl md:text-5xl text-foreground mb-4"
