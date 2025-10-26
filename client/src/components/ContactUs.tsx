@@ -1,6 +1,5 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -219,7 +218,6 @@ function SmartKlixSphere() {
 export default function ContactUs() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const [, setLocation] = useLocation();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
