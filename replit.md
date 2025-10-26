@@ -8,6 +8,25 @@ The application is built with a full-stack TypeScript architecture using React f
 
 ## Recent Changes
 
+**October 26, 2025 - Business Automation Section**
+- Created AutomationSection component (client/src/components/AutomationSection.tsx) with dark tech aesthetic
+- Dark gradient background (#0D1B2A → #122A4A → #0D1B2A) with particle effects
+- Two-column 40/60 layout: text content left (40%), network hub visualization right (60%)
+- NetworkHub sub-component: SVG-based animated network with central gold node + 6 orbiting integration nodes
+- Orbiting nodes: CRM (gold), Email (blue), Analytics (blue), Phone (blue), Chatbot (gold), Calendar (blue)
+- Nodes arranged in 160px radius circle at 60° intervals with icon labels
+- Animated connection lines: SVG paths with pulsing light traveling from hub to each node (3s loop)
+- SVG filters for gold/blue glow effects (feGaussianBlur) on central and orbiting nodes
+- ParticleBackground: 30 floating particles with 20s upward drift animation + diagonal grid overlay
+- CSS animations: node-pulse (5s scale+glow for central hub), node-pulse-slow (6s for orbiting nodes), line-pulse-flow (3s traveling light), particle-float-up (20s drift)
+- Hover interactions: orbiting nodes scale(1.08) on hover, gold CTA button with glow + lift
+- Typography: White headline (Poppins Bold), light gray subheadline (text-gray-300), WCAG contrast verified
+- IntersectionObserver entrance: fade + slide-up with staggered delays (text 0.3s, hub 0.5s)
+- Mobile performance optimization: All animations disabled on screens < 768px for static visualization
+- Accessibility: prefers-reduced-motion support disables all animations
+- Responsive: single column layout on mobile, network hub scales responsively
+- Positioned in ServicesPage after WebDevelopmentSection, before ProcessSteps
+
 **October 26, 2025 - Website Development Section**
 - Created WebDevelopmentSection component (client/src/components/WebDevelopmentSection.tsx) with premium Webflow-quality design
 - Two-column 40/60 layout: text content left (40%), 3D device mockups right (60%)
@@ -21,7 +40,7 @@ The application is built with a full-stack TypeScript architecture using React f
 - Performance optimizations: requestAnimationFrame, will-change hints, passive scroll listeners
 - Responsive mobile layout: single column, reduced device sizes, adaptive breakpoints
 - Accessibility: prefers-reduced-motion support disables all animations and parallax
-- Positioned in ServicesPage after ServicesOverview, before ProcessSteps
+- Positioned in ServicesPage after ServicesOverview, before AutomationSection
 
 **October 26, 2025 - Services Page Overview Section**
 - Created ServicesOverview component (client/src/components/ServicesOverview.tsx) with Webflow-quality two-tier layout
@@ -75,8 +94,8 @@ Preferred communication style: Simple, everyday language.
 - Business-specific components (ServiceCard, TeamCard, FAQAccordion, ContactForm)
 - Hero components: Hero (homepage), ServicesHero (services page with geometric sphere), ContactHero (contact page dark hero)
 - Overview sections: ServicesOverview (services page two-tier layout with impact headline and 4-card grid)
-- Premium sections: WebDevelopmentSection (3D device mockups with multi-layer parallax and floating animations)
-- Visualization components: SmartKlixSphere (ContactUs 3D network), ServicesSphere (ServicesHero icosahedron), BlueGradientOrb (ServicesOverview decoration), FloatingDeviceMockups (WebDevelopmentSection 3D devices), CodeOverlay (WebDevelopmentSection scrolling code background)
+- Premium sections: WebDevelopmentSection (3D device mockups with multi-layer parallax and floating animations), AutomationSection (dark tech network hub with animated connections)
+- Visualization components: SmartKlixSphere (ContactUs 3D network), ServicesSphere (ServicesHero icosahedron), BlueGradientOrb (ServicesOverview decoration), FloatingDeviceMockups (WebDevelopmentSection 3D devices), CodeOverlay (WebDevelopmentSection scrolling code background), NetworkHub (AutomationSection animated network with central node and orbiting integrations), ParticleBackground (AutomationSection floating particles and grid)
 - shadcn/ui component library for UI primitives (buttons, cards, dialogs, forms)
 - All components are located in `client/src/components/` with example usage in `client/src/components/examples/`
 
