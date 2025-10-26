@@ -4,22 +4,48 @@ import LinkButton from "./LinkButton";
 export default function AboutHero() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    
+    const setupObserver = () => {
+      if (mediaQuery.matches) {
+        setIsVisible(true);
+        if (observerRef.current) {
+          observerRef.current.disconnect();
+          observerRef.current = null;
         }
-      },
-      { threshold: 0.2 }
-    );
+        return;
+      }
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+      if (!observerRef.current && sectionRef.current) {
+        observerRef.current = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              setIsVisible(true);
+            }
+          },
+          { threshold: 0.2 }
+        );
+        observerRef.current.observe(sectionRef.current);
+      }
+    };
 
-    return () => observer.disconnect();
+    setupObserver();
+
+    const handleChange = () => {
+      setupObserver();
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+      }
+    };
   }, []);
 
   const scrollToSection = (sectionId: string) => {
