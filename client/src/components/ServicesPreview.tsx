@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import ServiceCard from "./ServiceCard";
 import MonitorIcon from "./icons/MonitorIcon";
 import GearIcon from "./icons/GearIcon";
@@ -7,12 +8,13 @@ import RocketIcon from "./icons/RocketIcon";
 /**
  * ServicesPreview - Showcases core service offerings
  * 
- * Features scroll-triggered animations, gradient background,
- * and staggered card reveals for modern UX.
+ * Features Framer Motion scroll-triggered animations, parallax background,
+ * and staggered card reveals for premium UX.
  */
 export default function ServicesPreview() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const services = [
     {
@@ -35,6 +37,13 @@ export default function ServicesPreview() {
     }
   ];
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "2%"]);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -56,29 +65,46 @@ export default function ServicesPreview() {
     <section 
       ref={sectionRef}
       className="py-20 md:py-[100px] relative overflow-hidden"
-      style={{
-        background: 'linear-gradient(to bottom, #F9FAFB, #FFFFFF)'
-      }}
       data-testid="section-services-preview"
     >
-      <div className="container mx-auto px-4 max-w-[1200px]">
+      <motion.div 
+        className="absolute inset-0 -z-10"
+        style={{ 
+          background: 'linear-gradient(to bottom, #F9FAFB, #FFFFFF)',
+          y: parallaxY
+        }}
+      />
+      
+      <div ref={containerRef} className="container mx-auto px-4 max-w-[1200px]">
         <div className="text-center mb-16">
-          <h2 className="font-heading font-bold text-4xl md:text-5xl text-foreground mb-4">
+          <motion.h2 
+            className="font-heading font-bold text-4xl md:text-5xl text-foreground mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          >
             What We Do
-          </h2>
+          </motion.h2>
           <div className="flex justify-center mb-6">
-            <div 
-              className={`h-1 bg-sidebar-primary rounded-full transition-all duration-800 ${
-                isVisible ? 'w-12 opacity-100' : 'w-0 opacity-0'
-              }`}
-              style={{ 
-                transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)'
-              }}
+            <motion.div 
+              className="h-1 bg-sidebar-primary rounded-full"
+              initial={{ width: 0, opacity: 0 }}
+              whileInView={{ width: 48, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
             />
           </div>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto" style={{ letterSpacing: '0.2px' }}>
+          <motion.p 
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto" 
+            style={{ letterSpacing: '0.2px' }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
+          >
             From websites to full business automation — SmartKlix helps your brand run on autopilot.
-          </p>
+          </motion.p>
         </div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
