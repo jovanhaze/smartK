@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoSvg from "@/assets/smartklix-logo.svg";
+import logoWebp from "@/assets/smartklix-logo.webp";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -24,9 +24,9 @@ export default function Header() {
           data-testid="link-home"
         >
           <img 
-            src={logoSvg} 
+            src={logoWebp} 
             alt="Smart Klix" 
-            className="h-10 w-auto" 
+            className="w-[140px] h-auto" 
             data-testid="img-logo"
           />
         </Link>

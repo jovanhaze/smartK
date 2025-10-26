@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import logoSvg from "@/assets/smartklix-logo.svg";
+import logoWebp from "@/assets/smartklix-logo.webp";
 
 export default function Footer() {
   return (
@@ -9,9 +9,9 @@ export default function Footer() {
           <div>
             <div className="mb-4">
               <img 
-                src={logoSvg} 
+                src={logoWebp} 
                 alt="Smart Klix" 
-                className="h-12 w-auto" 
+                className="w-[180px] h-auto" 
                 data-testid="img-footer-logo"
               />
             </div>
