@@ -1,5 +1,4 @@
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import LinkButton from "./LinkButton";
 import TeamCard from "./TeamCard";
 
 export default function TeamPreview() {
@@ -37,11 +36,9 @@ export default function TeamPreview() {
           ))}
         </div>
         <div className="text-center">
-          <Link href="/about">
-            <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors" data-testid="button-meet-team">
-              Meet the Full Team
-            </button>
-          </Link>
+          <LinkButton href="/about" variant="outline" size="lg" data-testid="button-meet-team">
+            Meet the Full Team
+          </LinkButton>
         </div>
       </div>
     </section>

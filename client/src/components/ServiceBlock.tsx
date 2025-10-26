@@ -1,15 +1,39 @@
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 import { LucideIcon } from "lucide-react";
+import LinkButton from "./LinkButton";
 
+/**
+ * Props for the ServiceBlock component
+ */
 interface ServiceBlockProps {
+  /** Lucide icon component to display */
   icon: LucideIcon;
+  /** Service title */
   title: string;
+  /** Detailed description of the service */
   description: string;
+  /** List of key features or benefits */
   features: string[];
+  /** If true, reverses the layout (image on right) for alternating design */
   reverse?: boolean;
 }
 
+/**
+ * ServiceBlock - Full-width service display with features list
+ * 
+ * Displays detailed service information with an icon, description,
+ * feature list, and CTA button. Supports alternating left/right layout.
+ * 
+ * @example
+ * ```tsx
+ * <ServiceBlock
+ *   icon={Monitor}
+ *   title="Turnkey Website Design"
+ *   description="Custom websites that convert visitors..."
+ *   features={["Mobile-first design", "SEO optimization"]}
+ *   reverse={false}
+ * />
+ * ```
+ */
 export default function ServiceBlock({ icon: Icon, title, description, features, reverse }: ServiceBlockProps) {
   return (
     <div className={`grid md:grid-cols-2 gap-12 items-center py-12 ${reverse ? 'md:flex-row-reverse' : ''}`}>
@@ -29,11 +53,13 @@ export default function ServiceBlock({ icon: Icon, title, description, features,
             </li>
           ))}
         </ul>
-        <Link href="/contact">
-          <button className="inline-flex items-center justify-center min-h-9 px-4 py-2 text-sm font-medium rounded-md bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground transition-colors" data-testid={`button-quote-${title.toLowerCase().replace(/\s+/g, '-')}`}>
-            Get a Quote
-          </button>
-        </Link>
+        <LinkButton 
+          href="/contact" 
+          variant="primary" 
+          data-testid={`button-quote-${title.toLowerCase().replace(/\s+/g, '-')}`}
+        >
+          Get a Quote
+        </LinkButton>
       </div>
     </div>
   );

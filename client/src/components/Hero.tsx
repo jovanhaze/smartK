@@ -1,22 +1,14 @@
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import LinkButton from "./LinkButton";
+import { codeEditorMockup, editorConfig } from "@/config/codeEditorMockup";
 
+/**
+ * Hero - Main hero section for the homepage
+ * 
+ * Features a headline, subtext, CTA buttons, code editor mockup,
+ * gradient background, fade-in animations, and scroll indicator.
+ */
 export default function Hero() {
-  const codeLines = [
-    { indent: 0, color: "text-blue-400", text: "<!DOCTYPE html>" },
-    { indent: 0, color: "text-blue-400", text: "<html>" },
-    { indent: 1, color: "text-blue-400", text: "<head>" },
-    { indent: 2, color: "text-yellow-400", text: '<meta charset="UTF-8">' },
-    { indent: 2, color: "text-yellow-400", text: '<title>Smart Klix</title>' },
-    { indent: 1, color: "text-blue-400", text: "</head>" },
-    { indent: 1, color: "text-blue-400", text: "<body>" },
-    { indent: 2, color: "text-yellow-400", text: '<h1>Launch. Grow.</h1>' },
-    { indent: 2, color: "text-white/80", text: '<p>AI-powered solutions</p>' },
-    { indent: 1, color: "text-blue-400", text: "</body>" },
-    { indent: 0, color: "text-blue-400", text: "</html>" },
-  ];
-
   return (
     <section className="relative pt-[140px] pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-background dark:from-slate-950 dark:via-blue-950 dark:to-background -z-10" />
@@ -31,30 +23,26 @@ export default function Hero() {
               AI-powered websites and automation for growing small businesses.
             </p>
             <div className="flex flex-wrap gap-4 fade-in-up animation-delay-400">
-              <Link href="/contact">
-                <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground border border-sidebar-primary-border transition-colors" data-testid="button-free-audit">
-                  Get a Free Audit
-                </button>
-              </Link>
-              <Link href="/services">
-                <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors" data-testid="button-see-services">
-                  See Services
-                </button>
-              </Link>
+              <LinkButton href="/contact" variant="primary" size="lg" data-testid="button-free-audit">
+                Get a Free Audit
+              </LinkButton>
+              <LinkButton href="/services" variant="outline" size="lg" data-testid="button-see-services">
+                See Services
+              </LinkButton>
             </div>
           </div>
 
           <div className="flex justify-center items-center fade-in-up animation-delay-600">
             <div className="relative w-full max-w-[500px]">
-              <div className="bg-[#0A1628] rounded-xl shadow-2xl overflow-hidden border border-slate-700/50">
+              <div style={{ backgroundColor: editorConfig.backgroundColor }} className="rounded-xl shadow-2xl overflow-hidden border border-slate-700/50">
                 <div className="bg-slate-800 px-4 py-3 flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
-                  <span className="ml-2 text-slate-400 text-sm font-mono">index.html</span>
+                  <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.close}`} />
+                  <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.minimize}`} />
+                  <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.maximize}`} />
+                  <span className="ml-2 text-slate-400 text-sm font-mono">{editorConfig.fileName}</span>
                 </div>
                 <div className="p-6 font-mono text-sm space-y-2">
-                  {codeLines.map((line, index) => (
+                  {codeEditorMockup.map((line, index) => (
                     <div 
                       key={index} 
                       className={`${line.color} leading-relaxed`}

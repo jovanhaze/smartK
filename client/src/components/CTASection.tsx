@@ -1,15 +1,41 @@
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import LinkButton from "./LinkButton";
 
+/**
+ * Props for the CTASection component
+ */
 interface CTASectionProps {
+  /** Main heading text */
   title: string;
+  /** Supporting description text */
   description: string;
+  /** Text for the primary CTA button */
   primaryButtonText: string;
+  /** URL for the primary CTA button */
   primaryButtonHref: string;
+  /** Optional text for the secondary button */
   secondaryButtonText?: string;
+  /** Optional URL for the secondary button */
   secondaryButtonHref?: string;
 }
 
+/**
+ * CTASection - Call-to-action section with gradient background
+ * 
+ * Displays a prominent message with one or two action buttons.
+ * Used at the end of pages to encourage user engagement.
+ * 
+ * @example
+ * ```tsx
+ * <CTASection
+ *   title="Ready to Transform Your Business?"
+ *   description="Let's discuss how we can help..."
+ *   primaryButtonText="Start Your Project"
+ *   primaryButtonHref="/contact"
+ *   secondaryButtonText="View Services"
+ *   secondaryButtonHref="/services"
+ * />
+ * ```
+ */
 export default function CTASection({
   title,
   description,
@@ -29,17 +55,19 @@ export default function CTASection({
             {description}
           </p>
           <div className="flex flex-wrap gap-4 justify-center pt-4">
-            <Link href={primaryButtonHref}>
-              <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground transition-colors" data-testid="button-cta-primary">
-                {primaryButtonText}
-              </button>
-            </Link>
+            <LinkButton href={primaryButtonHref} variant="primary" size="lg" data-testid="button-cta-primary">
+              {primaryButtonText}
+            </LinkButton>
             {secondaryButtonText && secondaryButtonHref && (
-              <Link href={secondaryButtonHref}>
-                <button className="inline-flex items-center justify-center min-h-10 px-8 text-base font-medium rounded-md border border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-colors" data-testid="button-cta-secondary">
-                  {secondaryButtonText}
-                </button>
-              </Link>
+              <LinkButton 
+                href={secondaryButtonHref} 
+                variant="outline" 
+                size="lg" 
+                className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+                data-testid="button-cta-secondary"
+              >
+                {secondaryButtonText}
+              </LinkButton>
             )}
           </div>
         </div>

@@ -1,10 +1,32 @@
+/**
+ * Props for the TeamCard component
+ */
 interface TeamCardProps {
+  /** Team member's full name */
   name: string;
+  /** Job title or role */
   role: string;
+  /** Optional initials for avatar fallback (auto-generated if not provided) */
   initials?: string;
+  /** Optional profile image URL */
   image?: string;
 }
 
+/**
+ * TeamCard - Displays a team member's information
+ * 
+ * Shows either a profile image or an auto-generated avatar with initials.
+ * Used on the About page and team preview sections.
+ * 
+ * @example
+ * ```tsx
+ * <TeamCard
+ *   name="Jovan Palomera"
+ *   role="Director of Strategy & Solutions"
+ *   initials="JP"
+ * />
+ * ```
+ */
 export default function TeamCard({ name, role, initials, image }: TeamCardProps) {
   return (
     <div className="text-center p-6 bg-card rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover-elevate" data-testid={`card-team-${name.toLowerCase().replace(/\s+/g, '-')}`}>
