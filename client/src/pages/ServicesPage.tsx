@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import ServicesHero from "@/components/ServicesHero";
+import ServicesOverview from "@/components/ServicesOverview";
 import ServiceBlock from "@/components/ServiceBlock";
 import ProcessSteps from "@/components/ProcessSteps";
 import CTASection from "@/components/CTASection";
@@ -75,6 +76,7 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <ServicesHero />
+      <ServicesOverview />
       <section id="services" className="py-20">
         <div className="container mx-auto px-4 space-y-16">
           {services.map((service, index) => (
