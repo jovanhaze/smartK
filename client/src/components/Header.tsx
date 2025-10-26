@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoSvg from "@/assets/smartklix-logo.svg";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,15 +20,15 @@ export default function Header() {
       <nav className="container mx-auto px-4 h-[70px] flex items-center justify-between">
         <Link 
           href="/" 
-          className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1" 
+          className="flex items-center hover-elevate rounded-md px-2 py-1" 
           data-testid="link-home"
         >
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-sidebar-primary font-heading font-bold text-lg">SK</span>
-            </div>
-            <span className="font-heading font-bold text-xl text-foreground">Smart Klix</span>
-          </div>
+          <img 
+            src={logoSvg} 
+            alt="Smart Klix" 
+            className="h-10 w-auto" 
+            data-testid="img-logo"
+          />
         </Link>
 
         {/* Desktop Navigation */}

@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import logoSvg from "@/assets/smartklix-logo.svg";
 
 export default function Footer() {
   return (
@@ -6,11 +7,13 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-sidebar-primary rounded-md flex items-center justify-center">
-                <span className="text-primary font-heading font-bold text-lg">SK</span>
-              </div>
-              <span className="font-heading font-bold text-xl">Smart Klix</span>
+            <div className="mb-4">
+              <img 
+                src={logoSvg} 
+                alt="Smart Klix" 
+                className="h-12 w-auto" 
+                data-testid="img-footer-logo"
+              />
             </div>
             <p className="text-primary-foreground/80">Launch. Automate. Grow.</p>
           </div>
