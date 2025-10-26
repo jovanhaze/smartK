@@ -50,7 +50,7 @@ export default function LinkButton({
   "data-testid": dataTestId,
   onClick,
 }: LinkButtonProps) {
-  const baseStyles = "inline-flex items-center justify-center font-medium rounded-md transition-colors";
+  const baseStyles = "inline-flex items-center justify-center font-medium rounded-md transition-all duration-300";
   
   const sizeStyles = {
     sm: "min-h-9 px-4 py-2 text-sm",
@@ -59,8 +59,8 @@ export default function LinkButton({
   };
 
   const variantStyles = {
-    primary: "bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground border border-sidebar-primary-border",
-    outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+    primary: "bg-sidebar-primary hover:bg-sidebar-primary/90 text-sidebar-primary-foreground border border-sidebar-primary-border hover:shadow-[0_0_20px_rgba(244,180,0,0.5)]",
+    outline: "border border-input bg-background hover:bg-sidebar-primary hover:text-sidebar-primary-foreground hover:border-sidebar-primary-border",
     ghost: "hover:bg-accent hover:text-accent-foreground",
   };
 
