@@ -6,42 +6,52 @@ interface DollarIconProps {
 /**
  * DollarIcon - Animated SVG icon for Affordable USP
  * 
- * Features soft gold pulse animation every 3 seconds.
+ * Features bold dollar symbol inside a gold circle with soft pulse animation.
  * Animations trigger when scrolled into view.
  */
 export default function DollarIcon({ isVisible = false, className = "" }: DollarIconProps) {
   return (
     <svg 
-      width="54" 
-      height="54" 
-      viewBox="0 0 40 40" 
+      width="76" 
+      height="76" 
+      viewBox="0 0 48 48" 
       fill="none" 
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
       <g className={isVisible ? "dollar-pulse" : ""}>
-        {/* Dollar Sign */}
-        <path
-          d="M 20 8 L 20 32"
+        {/* Gold circle background */}
+        <circle
+          cx="24"
+          cy="24"
+          r="20"
+          fill="rgba(244, 180, 0, 0.12)"
           stroke="currentColor"
-          strokeWidth="2.5"
+          strokeWidth="2"
+        />
+        
+        {/* Dollar sign - vertical line */}
+        <path
+          d="M 24 10 L 24 38"
+          stroke="currentColor"
+          strokeWidth="3"
           strokeLinecap="round"
         />
         
         {/* Top curve of S */}
         <path
-          d="M 26 12 C 26 9.8 23.3 8 20 8 C 16.7 8 14 9.8 14 12 C 14 14.2 16.7 16 20 16"
+          d="M 30 16 C 30 13.2 27.3 11 24 11 C 20.7 11 18 13.2 18 16 C 18 18.8 20.7 21 24 21 L 24 21"
           stroke="currentColor"
-          strokeWidth="2.5"
+          strokeWidth="3"
           strokeLinecap="round"
           fill="none"
         />
         
         {/* Bottom curve of S */}
         <path
-          d="M 14 28 C 14 30.2 16.7 32 20 32 C 23.3 32 26 30.2 26 28 C 26 25.8 23.3 24 20 24"
+          d="M 18 32 C 18 34.8 20.7 37 24 37 C 27.3 37 30 34.8 30 32 C 30 29.2 27.3 27 24 27 L 24 27"
           stroke="currentColor"
-          strokeWidth="2.5"
+          strokeWidth="3"
           strokeLinecap="round"
           fill="none"
         />
@@ -50,12 +60,12 @@ export default function DollarIcon({ isVisible = false, className = "" }: Dollar
       <style>{`
         @keyframes dollarPulse {
           0%, 100% {
-            filter: drop-shadow(0 0 2px rgba(244, 180, 0, 0.3));
+            filter: drop-shadow(0 0 3px rgba(244, 180, 0, 0.4));
             transform: scale(1);
           }
           50% {
-            filter: drop-shadow(0 0 8px rgba(244, 180, 0, 0.6));
-            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px rgba(244, 180, 0, 0.7));
+            transform: scale(1.03);
           }
         }
         

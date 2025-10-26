@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import DollarIcon from "./icons/DollarIcon";
-import ArrowUpIcon from "./icons/ArrowUpIcon";
+import GrowthChartIcon from "./icons/GrowthChartIcon";
 import GlobeIcon from "./icons/GlobeIcon";
 
 /**
@@ -87,7 +87,7 @@ export default function USPGrid() {
       description: "Premium solutions at small business prices"
     },
     {
-      icon: ArrowUpIcon,
+      icon: GrowthChartIcon,
       title: "Scalable",
       description: "Solutions that grow with your business"
     },
