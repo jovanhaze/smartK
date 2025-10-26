@@ -10,6 +10,20 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**October 26, 2025 - Created AboutHero Component for About Page**
+- Built new AboutHero component with cinematic two-column layout
+- Left column: "The Humans and Systems Powering Tomorrow's Businesses" headline, subheadline, and two CTA buttons (Meet the Team, Our Vision)
+- Right column: Video placeholder (solid #0D1B2A background) with play icon overlay and gradient treatment
+- Light-to-warm gradient background (from-white via-blue-50/30 to-amber-50/20)
+- Scroll-triggered fade-up animations with staggered delays (0ms, 200ms, 400ms)
+- Gold glow sweep hover effect on CTA buttons
+- Smooth scroll navigation to #team-section and #values-section
+- Full accessibility: dynamic prefers-reduced-motion detection with mediaQuery listener
+- Responsive design: grid stacks on mobile, proper spacing and typography scaling
+- All interactive elements have data-testid attributes for testing
+- Replaced PageHeader with AboutHero in AboutPage.tsx
+- Added section IDs to TeamGrid and ValuesSection for scroll navigation
+
 **October 26, 2025 - Added BrandPartnerCarousel Component**
 - Created BrandPartnerCarousel component showcasing tech partner logos (ChatGPT, Zapier, WordPress, Webflow, Stripe, etc.)
 - Infinite horizontal scroll animation (40s duration) with pause-on-hover functionality
