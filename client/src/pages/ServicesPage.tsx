@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import PageHeader from "@/components/PageHeader";
+import ServicesHero from "@/components/ServicesHero";
 import ServiceBlock from "@/components/ServiceBlock";
 import ProcessSteps from "@/components/ProcessSteps";
 import CTASection from "@/components/CTASection";
@@ -74,11 +74,8 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <PageHeader
-        title="What We Offer"
-        description="Professional digital solutions designed to help your business launch, automate, and grow in today's competitive market."
-      />
-      <section className="py-20">
+      <ServicesHero />
+      <section id="services" className="py-20">
         <div className="container mx-auto px-4 space-y-16">
           {services.map((service, index) => (
             <ServiceBlock key={service.title} {...service} reverse={index % 2 === 1} />
