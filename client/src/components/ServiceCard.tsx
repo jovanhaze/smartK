@@ -1,12 +1,19 @@
-import { LucideIcon, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+
+/**
+ * Animated icon component interface
+ */
+interface AnimatedIconComponent {
+  (props: { isVisible?: boolean; className?: string }): JSX.Element;
+}
 
 /**
  * Props for the ServiceCard component
  */
 interface ServiceCardProps {
-  /** Lucide icon component to display */
-  icon: LucideIcon;
+  /** Animated icon component to display */
+  icon: AnimatedIconComponent;
   /** Service title text */
   title: string;
   /** Brief description of the service */
@@ -60,8 +67,8 @@ export default function ServiceCard({
       data-testid={`card-service-${title.toLowerCase().replace(/\s+/g, '-')}`}
     >
       <div className="service-card group bg-white rounded-2xl p-8 md:p-8 text-center">
-        <div className="flex justify-center mb-6 text-sidebar-primary transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(244,180,0,0.45)]">
-          <Icon className="w-[52px] h-[52px]" strokeWidth={1.5} />
+        <div className="flex justify-center mb-6 text-sidebar-primary">
+          <Icon isVisible={isVisible} className="w-[52px] h-[52px]" />
         </div>
         
         <h3 className="font-heading font-semibold text-xl md:text-2xl text-primary mb-4">

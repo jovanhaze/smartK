@@ -1,6 +1,8 @@
-import { Monitor, Settings, Rocket } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ServiceCard from "./ServiceCard";
+import MonitorIcon from "./icons/MonitorIcon";
+import GearIcon from "./icons/GearIcon";
+import RocketIcon from "./icons/RocketIcon";
 
 /**
  * ServicesPreview - Showcases core service offerings
@@ -14,19 +16,19 @@ export default function ServicesPreview() {
 
   const services = [
     {
-      icon: Monitor,
+      icon: MonitorIcon,
       title: "Website Development",
       description: "Modern, responsive, conversion-focused websites built to scale with your business.",
       link: "/services#web-development"
     },
     {
-      icon: Settings,
+      icon: GearIcon,
       title: "Automation & Integrations",
       description: "We connect your systems—CRMs, payments, chatbots, and email—so your business runs automatically.",
       link: "/services#automation"
     },
     {
-      icon: Rocket,
+      icon: RocketIcon,
       title: "Digital Brand Services",
       description: "From naming to launches, we craft your brand identity and digital presence.",
       link: "/services#branding"
