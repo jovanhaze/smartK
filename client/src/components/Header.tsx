@@ -20,15 +20,18 @@ export default function Header() {
       <nav className="container mx-auto px-4 lg:px-20 h-[90px] flex items-center justify-between">
         <Link 
           href="/" 
-          className="flex items-center hover-elevate rounded-md px-2 py-1" 
+          className="flex items-center gap-4 hover-elevate rounded-md px-2 py-2" 
           data-testid="link-home"
         >
           <img 
             src={logoWebp} 
-            alt="Smart Klix" 
-            className="w-[140px] h-auto" 
+            alt="Smart Klix Icon" 
+            className="w-[70px] h-auto" 
             data-testid="img-logo"
           />
+          <span className="font-heading font-semibold text-[28px] text-primary" style={{ letterSpacing: '-0.01em' }}>
+            Smart Klix
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -40,7 +43,7 @@ export default function Header() {
                 className={`text-[17px] font-medium tracking-wide transition-all duration-300 relative pb-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-primary after:rounded-full after:transition-transform after:duration-300 after:origin-left ${
                   location === link.path
                     ? "text-foreground after:scale-x-100"
-                    : "text-muted-foreground hover:text-foreground after:scale-x-0"
+                    : "text-muted-foreground hover:text-foreground hover:after:scale-x-100 after:scale-x-0"
                 }`}
                 data-testid={`link-${link.label.toLowerCase()}`}
                 style={{ letterSpacing: '0.02em' }}

@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import LinkButton from "./LinkButton";
-import { codeEditorMockup, editorConfig } from "@/config/codeEditorMockup";
+import { editorConfig } from "@/config/codeEditorMockup";
 
 /**
  * Hero - Main hero section for the homepage
@@ -9,6 +10,53 @@ import { codeEditorMockup, editorConfig } from "@/config/codeEditorMockup";
  * gradient background, fade-in animations, and scroll indicator.
  */
 export default function Hero() {
+  const codeLines = useRef([
+    "<launch-smart-site />",
+    "<automate.crm() />",
+    "<grow.brand() />",
+    "<fix.webflow() />"
+  ]);
+
+  const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const [currentText, setCurrentText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const currentLine = codeLines.current[currentLineIndex];
+
+    if (isPaused) {
+      const pauseTimeout = setTimeout(() => {
+        setIsPaused(false);
+        setIsDeleting(true);
+      }, 2000);
+      return () => clearTimeout(pauseTimeout);
+    }
+
+    const typingSpeed = isDeleting ? 50 : 100;
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        if (currentText.length < currentLine.length) {
+          setCurrentText(currentLine.substring(0, currentText.length + 1));
+        } else {
+          setIsPaused(true);
+        }
+      } else {
+        if (currentText.length > 0) {
+          setCurrentText(currentText.substring(0, currentText.length - 1));
+        } else {
+          setIsDeleting(false);
+          setCurrentLineIndex((prevIndex) => (prevIndex + 1) % codeLines.current.length);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [currentText, isDeleting, currentLineIndex, isPaused]);
+
+  const headlineWords = ["Fix.", "Launch.", "Grow.", "Automate."];
+
   return (
     <section className="relative pt-[140px] pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-background dark:from-slate-950 dark:via-blue-950 dark:to-background -z-10" />
@@ -16,8 +64,16 @@ export default function Hero() {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center min-h-[600px]">
           <div className="space-y-6">
-            <h1 className="font-heading font-bold text-5xl md:text-6xl leading-tight text-foreground fade-in-up">
-              Fix. Launch. Grow. Automate.
+            <h1 className="font-heading font-bold text-5xl md:text-6xl leading-tight text-foreground">
+              {headlineWords.map((word, index) => (
+                <span 
+                  key={index} 
+                  className="inline-block mr-3 fade-in-word"
+                  style={{ animationDelay: `${index * 0.2}s` }}
+                >
+                  {word}
+                </span>
+              ))}
             </h1>
             <p className="text-xl text-muted-foreground max-w-md fade-in-up animation-delay-200">
               AI-powered websites and automation for growing small businesses.
@@ -33,7 +89,7 @@ export default function Hero() {
           </div>
 
           <div className="flex justify-center items-center fade-in-up animation-delay-600">
-            <div className="relative w-full max-w-[500px]">
+            <div className="relative w-full max-w-[500px] floating-editor">
               <div style={{ backgroundColor: editorConfig.backgroundColor }} className="rounded-xl shadow-2xl overflow-hidden border border-slate-700/50">
                 <div className="bg-slate-800 px-4 py-3 flex items-center gap-2">
                   <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.close}`} />
@@ -41,16 +97,11 @@ export default function Hero() {
                   <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.maximize}`} />
                   <span className="ml-2 text-slate-400 text-sm font-mono">{editorConfig.fileName}</span>
                 </div>
-                <div className="p-6 font-mono text-sm space-y-2">
-                  {codeEditorMockup.map((line, index) => (
-                    <div 
-                      key={index} 
-                      className={`${line.color} leading-relaxed`}
-                      style={{ paddingLeft: `${line.indent * 1.5}rem` }}
-                    >
-                      {line.text}
-                    </div>
-                  ))}
+                <div className="p-6 font-mono text-sm h-[120px] flex items-center">
+                  <div className="text-green-400">
+                    {currentText}
+                    <span className="blinking-cursor">|</span>
+                  </div>
                 </div>
               </div>
               <div className="absolute -inset-1 bg-gradient-to-r from-sidebar-primary/20 to-blue-500/20 rounded-xl blur-xl -z-10 opacity-75" />
@@ -78,6 +129,17 @@ export default function Hero() {
           }
         }
 
+        @keyframes fadeInWord {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
         @keyframes pulseArrow {
           0%, 100% {
             transform: translateY(0);
@@ -89,8 +151,31 @@ export default function Hero() {
           }
         }
 
+        @keyframes floatEditor {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-2px);
+          }
+        }
+
+        @keyframes blink {
+          0%, 49% {
+            opacity: 1;
+          }
+          50%, 100% {
+            opacity: 0;
+          }
+        }
+
         .fade-in-up {
           animation: fadeInUp 0.8s ease-out forwards;
+          opacity: 0;
+        }
+
+        .fade-in-word {
+          animation: fadeInWord 0.6s ease-out forwards;
           opacity: 0;
         }
 
@@ -108,6 +193,14 @@ export default function Hero() {
 
         .pulse-arrow {
           animation: pulseArrow 2s ease-in-out infinite;
+        }
+
+        .floating-editor {
+          animation: floatEditor 6s ease-in-out infinite;
+        }
+
+        .blinking-cursor {
+          animation: blink 1s step-start infinite;
         }
       `}</style>
     </section>
