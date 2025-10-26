@@ -24,7 +24,7 @@ export default function Footer() {
                 className="w-32 md:w-36 max-w-[160px] h-auto logo-float"
                 data-testid="img-footer-logo"
               />
-              <h3 className="font-heading font-bold text-2xl text-card-foreground">
+              <h3 className="font-heading font-bold text-2xl text-card-foreground pl-4">
                 SmartKlix
               </h3>
             </div>
