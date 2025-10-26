@@ -6,202 +6,207 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
+type Node3D = {
+  x: number;
+  y: number;
+  z: number;
+  originalX: number;
+  originalY: number;
+  originalZ: number;
+  size: number;
+  isGold: boolean;
+};
+
 /**
- * SmartKlixSphere - Premium 3D network sphere visualization
+ * SmartKlixSphere - Premium 3D network sphere with real projection mathematics
  * 
- * Features a sophisticated sphere of interconnected nodes with ambient glow effects.
- * Gold and navy color palette with slow, elegant animations.
+ * Features 18 fibonacci-distributed nodes with true 3D rotation using rotation matrices
+ * and perspective projection. Nodes are depth-sorted for proper rendering order.
  */
 function SmartKlixSphere() {
+  const [nodes, setNodes] = useState<Node3D[]>([]);
+  const animationRef = useRef<number>();
+
+  useEffect(() => {
+    const generateSphereNodes = (): Node3D[] => {
+      const nodeCount = 18;
+      const nodes: Node3D[] = [];
+      const goldenRatio = (1 + Math.sqrt(5)) / 2;
+      const angleIncrement = Math.PI * 2 * goldenRatio;
+
+      for (let i = 0; i < nodeCount; i++) {
+        const t = i / nodeCount;
+        const inclination = Math.acos(1 - 2 * t);
+        const azimuth = angleIncrement * i;
+
+        const radius = 1.5;
+        const x = Math.sin(inclination) * Math.cos(azimuth) * radius;
+        const y = Math.sin(inclination) * Math.sin(azimuth) * radius;
+        const z = Math.cos(inclination) * radius;
+
+        nodes.push({
+          x,
+          y,
+          z,
+          originalX: x,
+          originalY: y,
+          originalZ: z,
+          size: i % 4 === 0 ? 16 : i % 3 === 0 ? 12 : 10,
+          isGold: i % 3 !== 2
+        });
+      }
+      return nodes;
+    };
+
+    const initialNodes = generateSphereNodes();
+    setNodes(initialNodes);
+
+    let startTime = Date.now();
+
+    const animate = () => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      const rotationY = (elapsed / 10) * Math.PI * 2;
+      const rotationX = Math.sin(elapsed / 10) * 0.26;
+
+      const cosY = Math.cos(rotationY);
+      const sinY = Math.sin(rotationY);
+      const cosX = Math.cos(rotationX);
+      const sinX = Math.sin(rotationX);
+
+      const rotatedNodes = initialNodes.map(node => {
+        let x = node.originalX;
+        let y = node.originalY;
+        let z = node.originalZ;
+
+        const tempZ = z * cosY - x * sinY;
+        const tempX = z * sinY + x * cosY;
+        z = tempZ;
+        x = tempX;
+
+        const tempY = y * cosX - z * sinX;
+        const tempZ2 = y * sinX + z * cosX;
+        y = tempY;
+        z = tempZ2;
+
+        const scale = 4 / (4 + z);
+        const projectedX = x * scale * 100;
+        const projectedY = y * scale * 100;
+
+        return {
+          ...node,
+          x: projectedX,
+          y: projectedY,
+          z,
+          size: node.size * scale
+        };
+      });
+
+      rotatedNodes.sort((a, b) => a.z - b.z);
+      setNodes(rotatedNodes);
+      animationRef.current = requestAnimationFrame(animate);
+    };
+
+    animationRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, []);
+
+  const connections = nodes.flatMap((node1, i) =>
+    nodes.slice(i + 1).map((_, j) => {
+      const actualJ = i + 1 + j;
+      const node2 = nodes[actualJ];
+      const distance = Math.sqrt(
+        Math.pow(node2.originalX - node1.originalX, 2) +
+        Math.pow(node2.originalY - node1.originalY, 2) +
+        Math.pow(node2.originalZ - node1.originalZ, 2)
+      );
+      return distance < 0.9 ? [i, actualJ] : null;
+    }).filter(Boolean) as [number, number][]
+  );
+
   return (
     <div className="relative w-full h-[500px] flex items-center justify-center">
-      <div className="sphere-container">
-        <svg className="sphere-svg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            {/* Gold glow filter */}
-            <filter id="goldGlow">
-              <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
-              <feMerge>
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
+      <svg
+        viewBox="0 0 500 500"
+        preserveAspectRatio="xMidYMid meet"
+        className="w-full h-full"
+      >
+        <defs>
+          <filter id="goldGlowContact" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          
+          <filter id="navyGlowContact" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <radialGradient id="goldGradient">
+            <stop offset="0%" stopColor="#F4C430" stopOpacity="1"/>
+            <stop offset="100%" stopColor="#FFD700" stopOpacity="0.8"/>
+          </radialGradient>
+
+          <radialGradient id="navyGradient">
+            <stop offset="0%" stopColor="#1a3a5c" stopOpacity="1"/>
+            <stop offset="100%" stopColor="#0D1B2A" stopOpacity="0.9"/>
+          </radialGradient>
+        </defs>
+
+        <g>
+          {connections.map(([i, j]) => {
+            const node1 = nodes[i];
+            const node2 = nodes[j];
+            if (!node1 || !node2) return null;
+
+            const avgZ = (node1.z + node2.z) / 2;
+            const opacity = (avgZ + 2) / 4 * 0.4 + 0.1;
             
-            {/* Navy glow filter */}
-            <filter id="navyGlow">
-              <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
-              <feMerge>
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
+            return (
+              <line
+                key={`conn-${i}-${j}`}
+                x1={250 + node1.x}
+                y1={250 + node1.y}
+                x2={250 + node2.x}
+                y2={250 + node2.y}
+                stroke="#F4C430"
+                strokeWidth="1.5"
+                strokeOpacity={opacity}
+                strokeLinecap="round"
+              />
+            );
+          })}
 
-            {/* Animated gradient for glow pulse */}
-            <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" className="pulse-stop-1">
-                <animate attributeName="stop-color" values="#F4C430;#0D1B2A;#F4C430" dur="6s" repeatCount="indefinite" />
-              </stop>
-              <stop offset="100%" className="pulse-stop-2">
-                <animate attributeName="stop-color" values="#0D1B2A;#F4C430;#0D1B2A" dur="6s" repeatCount="indefinite" />
-              </stop>
-            </linearGradient>
-          </defs>
+          {nodes.map((node, i) => {
+            const pulseOffset = (Date.now() / 1000 + i * 0.2) % 2;
+            const pulseScale = 1 + Math.sin(pulseOffset * Math.PI) * 0.12;
+            const opacity = (node.z + 2) / 4 * 0.5 + 0.5;
 
-          {/* Connection lines - creating sphere effect */}
-          <g className="connection-lines">
-            {/* Horizontal rings */}
-            <ellipse className="orbit-ring ring-1" cx="250" cy="250" rx="180" ry="60" />
-            <ellipse className="orbit-ring ring-2" cx="250" cy="250" rx="180" ry="120" />
-            <ellipse className="orbit-ring ring-3" cx="250" cy="250" rx="180" ry="180" />
-            
-            {/* Vertical rings */}
-            <ellipse className="orbit-ring ring-4" cx="250" cy="250" rx="60" ry="180" />
-            <ellipse className="orbit-ring ring-5" cx="250" cy="250" rx="120" ry="180" />
-            
-            {/* Diagonal connection lines */}
-            <line className="connect-line line-1" x1="250" y1="70" x2="130" y2="190" />
-            <line className="connect-line line-2" x1="250" y1="70" x2="370" y2="190" />
-            <line className="connect-line line-3" x1="130" y1="310" x2="250" y2="430" />
-            <line className="connect-line line-4" x1="370" y1="310" x2="250" y2="430" />
-            <line className="connect-line line-5" x1="70" y1="250" x2="190" y2="250" />
-            <line className="connect-line line-6" x1="310" y1="250" x2="430" y2="250" />
-          </g>
-
-          {/* Nodes */}
-          <g className="sphere-nodes">
-            {/* Top node - gold */}
-            <circle className="sphere-node node-gold node-1" cx="250" cy="70" r="14" filter="url(#goldGlow)" />
-            
-            {/* Upper ring - alternating */}
-            <circle className="sphere-node node-navy node-2" cx="130" cy="130" r="10" filter="url(#navyGlow)" />
-            <circle className="sphere-node node-gold node-3" cx="370" cy="130" r="10" filter="url(#goldGlow)" />
-            
-            {/* Middle ring - gold emphasis */}
-            <circle className="sphere-node node-gold node-4" cx="70" cy="250" r="12" filter="url(#goldGlow)" />
-            <circle className="sphere-node node-navy node-5" cx="250" cy="250" r="16" filter="url(#navyGlow)" />
-            <circle className="sphere-node node-gold node-6" cx="430" cy="250" r="12" filter="url(#goldGlow)" />
-            
-            {/* Lower ring - alternating */}
-            <circle className="sphere-node node-navy node-7" cx="130" cy="370" r="10" filter="url(#navyGlow)" />
-            <circle className="sphere-node node-gold node-8" cx="370" cy="370" r="10" filter="url(#goldGlow)" />
-            
-            {/* Bottom node - gold */}
-            <circle className="sphere-node node-gold node-9" cx="250" cy="430" r="14" filter="url(#goldGlow)" />
-          </g>
-        </svg>
-      </div>
-
-      <style>{`
-        .sphere-container {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          max-width: 500px;
-          animation: sphereRotate 8s ease-in-out infinite;
-        }
-
-        .sphere-svg {
-          width: 100%;
-          height: 100%;
-        }
-
-        @keyframes sphereRotate {
-          0%, 100% {
-            transform: rotateY(0deg) rotateX(5deg);
-          }
-          50% {
-            transform: rotateY(10deg) rotateX(-5deg);
-          }
-        }
-
-        /* Orbit rings */
-        .orbit-ring {
-          fill: none;
-          stroke: hsl(var(--sidebar-primary) / 0.15);
-          stroke-width: 1.5;
-        }
-
-        .ring-1 { animation: ringPulse 6s ease-in-out infinite; }
-        .ring-2 { animation: ringPulse 6s ease-in-out infinite 1s; }
-        .ring-3 { animation: ringPulse 6s ease-in-out infinite 2s; }
-        .ring-4 { animation: ringPulse 6s ease-in-out infinite 3s; }
-        .ring-5 { animation: ringPulse 6s ease-in-out infinite 4s; }
-
-        @keyframes ringPulse {
-          0%, 100% {
-            opacity: 0.3;
-            stroke-width: 1.5;
-          }
-          50% {
-            opacity: 0.7;
-            stroke-width: 2;
-          }
-        }
-
-        /* Connection lines */
-        .connect-line {
-          stroke: hsl(var(--sidebar-primary) / 0.4);
-          stroke-width: 2;
-          stroke-linecap: round;
-        }
-
-        .line-1 { animation: lineGlow 7s ease-in-out infinite; }
-        .line-2 { animation: lineGlow 7s ease-in-out infinite 1s; }
-        .line-3 { animation: lineGlow 7s ease-in-out infinite 2s; }
-        .line-4 { animation: lineGlow 7s ease-in-out infinite 3s; }
-        .line-5 { animation: lineGlow 7s ease-in-out infinite 4s; }
-        .line-6 { animation: lineGlow 7s ease-in-out infinite 5s; }
-
-        @keyframes lineGlow {
-          0%, 100% {
-            opacity: 0.3;
-            stroke: hsl(var(--sidebar-primary) / 0.3);
-          }
-          50% {
-            opacity: 0.8;
-            stroke: hsl(var(--sidebar-primary) / 0.8);
-          }
-        }
-
-        /* Sphere nodes */
-        .sphere-node {
-          transition: all 0.3s ease;
-        }
-
-        .node-gold {
-          fill: hsl(45 93% 58%);
-          stroke: hsl(45 93% 68%);
-          stroke-width: 2;
-        }
-
-        .node-navy {
-          fill: hsl(210 60% 15%);
-          stroke: hsl(210 60% 25%);
-          stroke-width: 2;
-        }
-
-        /* Pulsing animation for nodes */
-        .node-1 { animation: nodePulse 6s ease-in-out infinite; }
-        .node-2 { animation: nodePulse 6s ease-in-out infinite 0.5s; }
-        .node-3 { animation: nodePulse 6s ease-in-out infinite 1s; }
-        .node-4 { animation: nodePulse 6s ease-in-out infinite 1.5s; }
-        .node-5 { animation: nodePulse 6s ease-in-out infinite 2s; }
-        .node-6 { animation: nodePulse 6s ease-in-out infinite 2.5s; }
-        .node-7 { animation: nodePulse 6s ease-in-out infinite 3s; }
-        .node-8 { animation: nodePulse 6s ease-in-out infinite 3.5s; }
-        .node-9 { animation: nodePulse 6s ease-in-out infinite 4s; }
-
-        @keyframes nodePulse {
-          0%, 100% {
-            opacity: 0.7;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-        }
-      `}</style>
+            return (
+              <circle
+                key={`node-${i}`}
+                cx={250 + node.x}
+                cy={250 + node.y}
+                r={node.size * pulseScale}
+                fill={node.isGold ? "url(#goldGradient)" : "url(#navyGradient)"}
+                filter={node.isGold ? "url(#goldGlowContact)" : "url(#navyGlowContact)"}
+                opacity={opacity}
+              />
+            );
+          })}
+        </g>
+      </svg>
     </div>
   );
 }
