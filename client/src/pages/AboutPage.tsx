@@ -73,14 +73,7 @@ export default function AboutPage() {
       </section>
       <TeamGrid members={teamMembers} />
       <ValuesSection />
-      <CTASection
-        title="Ready to Work Together?"
-        description="Let's discuss how our team can help you achieve your business goals. Get started with a free consultation today."
-        primaryButtonText="Start Your Project"
-        primaryButtonHref="/contact"
-        secondaryButtonText="View Our Services"
-        secondaryButtonHref="/services"
-      />
+      <CTASection />
       <Footer />
     </div>
   );

@@ -989,6 +989,63 @@
     box-shadow: 0 12px 32px rgba(244, 180, 0, 0.5), 0 0 40px rgba(244, 180, 0, 0.4);
   }
 
+  /* CTA Section Animations */
+  .cta-light-sweep {
+    background: linear-gradient(
+      135deg,
+      transparent 0%,
+      rgba(244, 180, 0, 0.1) 40%,
+      rgba(244, 180, 0, 0.15) 50%,
+      rgba(244, 180, 0, 0.1) 60%,
+      transparent 100%
+    );
+    animation: cta-sweep-diagonal 15s ease-in-out infinite;
+  }
+
+  @keyframes cta-sweep-diagonal {
+    0%, 100% {
+      transform: translate(-20%, -20%) scale(1.2);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translate(20%, 20%) scale(1.2);
+      opacity: 0.6;
+    }
+  }
+
+  .cta-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .cta-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(244, 180, 0, 0.6);
+    border-radius: 50%;
+    animation: cta-particle-float 20s linear infinite;
+    filter: blur(0.5px);
+  }
+
+  @keyframes cta-particle-float {
+    0% {
+      transform: translateY(100vh) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.8;
+    }
+    90% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-20vh) translateX(50px);
+      opacity: 0;
+    }
+  }
+
   /* Mobile performance optimization - disable animations on small screens */
   @media (max-width: 767px) {
     .node-pulse,
@@ -1051,6 +1108,12 @@
 
     .process-step-card:hover .badge-glow-pulse {
       box-shadow: 0 4px 12px rgba(244, 180, 0, 0.4);
+    }
+
+    .cta-light-sweep,
+    .cta-particle {
+      animation: none;
+      opacity: 0;
     }
   }
 
@@ -1132,6 +1195,12 @@
     .process-step-card:hover {
       transform: none;
       filter: none;
+    }
+
+    .cta-light-sweep,
+    .cta-particle {
+      animation: none;
+      opacity: 0;
     }
   }
 }

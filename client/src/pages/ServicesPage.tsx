@@ -18,14 +18,7 @@ export default function ServicesPage() {
       <AutomationSection />
       <BrandServicesSection />
       <ProcessSteps />
-      <CTASection
-        title="Ready to Transform Your Business?"
-        description="Let's discuss how we can help you achieve your business goals. Get started with a free consultation today."
-        primaryButtonText="Get a Quote"
-        primaryButtonHref="/contact"
-        secondaryButtonText="Learn More About Us"
-        secondaryButtonHref="/about"
-      />
+      <CTASection />
       <Footer />
     </div>
   );
