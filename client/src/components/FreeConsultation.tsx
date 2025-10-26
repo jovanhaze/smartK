@@ -233,7 +233,10 @@ export default function FreeConsultation() {
               }}
             >
               <Link href="/contact">
-                <a className="cta-button inline-flex items-center gap-2 bg-sidebar-primary text-card-foreground font-heading font-semibold px-8 py-4 rounded-lg transition-all duration-300 group">
+                <a 
+                  data-testid="button-book-consultation"
+                  className="cta-button inline-flex items-center gap-2 bg-sidebar-primary text-card-foreground font-heading font-semibold px-8 py-4 rounded-lg transition-all duration-300 group"
+                >
                   <span>Book My Free Consultation</span>
                   <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
                 </a>
