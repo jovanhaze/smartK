@@ -69,16 +69,16 @@ export default function Hero() {
                 <span 
                   key={index} 
                   className="inline-block mr-3 fade-in-word"
-                  style={{ animationDelay: `${index * 0.2}s` }}
+                  style={{ animationDelay: `${index * 0.3}s` }}
                 >
                   {word}
                 </span>
               ))}
             </h1>
-            <p className="text-xl text-muted-foreground max-w-md fade-in-up animation-delay-200">
+            <p className="text-xl text-muted-foreground max-w-md fade-in-up animation-delay-1200">
               AI-powered websites and automation for growing small businesses.
             </p>
-            <div className="flex flex-wrap gap-4 fade-in-up animation-delay-400">
+            <div className="flex flex-wrap gap-4 fade-in-up animation-delay-1800">
               <LinkButton href="/contact" variant="primary" size="lg" data-testid="button-free-audit">
                 Get a Free Audit
               </LinkButton>
@@ -89,7 +89,7 @@ export default function Hero() {
           </div>
 
           <div className="flex justify-center items-center fade-in-up animation-delay-600">
-            <div className="relative w-full max-w-[500px] floating-editor">
+            <div className="relative w-full max-w-[650px] floating-editor">
               <div style={{ backgroundColor: editorConfig.backgroundColor }} className="rounded-xl shadow-2xl overflow-hidden border border-slate-700/50">
                 <div className="bg-slate-800 px-4 py-3 flex items-center gap-2">
                   <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.close}`} />
@@ -179,16 +179,16 @@ export default function Hero() {
           opacity: 0;
         }
 
-        .animation-delay-200 {
-          animation-delay: 0.2s;
-        }
-
-        .animation-delay-400 {
-          animation-delay: 0.4s;
-        }
-
         .animation-delay-600 {
           animation-delay: 0.6s;
+        }
+
+        .animation-delay-1200 {
+          animation-delay: 1.2s;
+        }
+
+        .animation-delay-1800 {
+          animation-delay: 1.8s;
         }
 
         .pulse-arrow {
