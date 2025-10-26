@@ -481,6 +481,21 @@
     animation: fade-in 0.3s ease-out forwards;
   }
 
+  @keyframes icon-pulse-slow {
+    0%, 100% { 
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% { 
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  }
+
+  .icon-pulse-slow {
+    animation: icon-pulse-slow 6s ease-in-out infinite;
+  }
+
   /* Gold glow shadow for service cards */
   .shadow-gold {
     box-shadow: 0 0 20px rgba(244, 180, 0, 0.3);
@@ -1230,6 +1245,10 @@
     .network-lines {
       opacity: 0;
     }
+
+    .icon-pulse-slow {
+      animation: none;
+    }
   }
 
   /* Reduced motion for accessibility */
@@ -1334,6 +1353,10 @@
 
     .network-lines {
       opacity: 0;
+    }
+
+    .icon-pulse-slow {
+      animation: none;
     }
   }
 }
