@@ -6,6 +6,7 @@ import WhyChooseSmartKlix from "@/components/WhyChooseSmartKlix";
 import HowSmartKlixWorks from "@/components/HowSmartKlixWorks";
 import TeamPreview from "@/components/TeamPreview";
 import FAQAccordion from "@/components/FAQAccordion";
+import FreeConsultation from "@/components/FreeConsultation";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
@@ -40,6 +41,7 @@ export default function HomePage() {
       <HowSmartKlixWorks />
       <TeamPreview />
       <FAQAccordion faqs={homeFaqs} />
+      <FreeConsultation />
       <CTASection
         title="Ready to Transform Your Business?"
         description="Let's discuss how we can help you achieve your business goals. Get started with a free consultation today."
