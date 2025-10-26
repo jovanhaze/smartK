@@ -88,19 +88,19 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="flex justify-center items-center fade-in-up animation-delay-600">
-            <div className="relative w-full max-w-[650px] floating-editor">
-              <div style={{ backgroundColor: editorConfig.backgroundColor }} className="rounded-xl shadow-2xl overflow-hidden border border-slate-700/50">
+          <div className="flex justify-center items-center fade-in-up animation-delay-600" data-testid="container-code-editor-wrapper">
+            <div className="relative w-full max-w-[650px] floating-editor" data-testid="container-code-editor">
+              <div style={{ backgroundColor: editorConfig.backgroundColor }} className="rounded-xl shadow-2xl overflow-hidden border border-slate-700/50" data-testid="container-code-editor-inner">
                 <div className="bg-slate-800 px-4 py-3 flex items-center gap-2">
                   <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.close}`} />
                   <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.minimize}`} />
                   <div className={`w-3 h-3 rounded-full ${editorConfig.windowControls.maximize}`} />
                   <span className="ml-2 text-slate-400 text-sm font-mono">{editorConfig.fileName}</span>
                 </div>
-                <div className="p-6 font-mono text-sm h-[120px] flex items-center">
-                  <div className="text-green-400">
+                <div className="p-6 font-mono text-sm h-[120px] flex items-center" data-testid="container-code-content">
+                  <div className="text-green-400" data-testid="text-typing-code">
                     {currentText}
-                    <span className="blinking-cursor">|</span>
+                    <span className="blinking-cursor" data-testid="icon-cursor">|</span>
                   </div>
                 </div>
               </div>
