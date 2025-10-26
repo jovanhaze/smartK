@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ServicesPreview from "@/components/ServicesPreview";
 import USPGrid from "@/components/USPGrid";
+import WhyChooseSmartKlix from "@/components/WhyChooseSmartKlix";
 import TeamPreview from "@/components/TeamPreview";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
@@ -34,6 +35,7 @@ export default function HomePage() {
       <Hero />
       <ServicesPreview />
       <USPGrid />
+      <WhyChooseSmartKlix />
       <TeamPreview />
       <FAQAccordion faqs={homeFaqs} />
       <CTASection
