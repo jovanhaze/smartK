@@ -38,8 +38,8 @@ export default function HomePage() {
       <USPGrid />
       <WhyChooseSmartKlix />
       <HowSmartKlixWorks />
-      <FAQAccordion faqs={homeFaqs} />
       <FreeConsultation />
+      <FAQAccordion faqs={homeFaqs} />
       <CTASection
         title="Ready to Transform Your Business?"
         description="Let's discuss how we can help you achieve your business goals. Get started with a free consultation today."
