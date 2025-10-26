@@ -29,7 +29,7 @@ export default function Header() {
             className="w-[70px] h-auto" 
             data-testid="img-logo"
           />
-          <span className="font-heading font-semibold text-[28px] text-primary" style={{ letterSpacing: '-0.01em' }}>
+          <span className="font-heading font-semibold text-[34px] text-primary" style={{ letterSpacing: '-0.01em' }}>
             Smart Klix
           </span>
         </Link>
