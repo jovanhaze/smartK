@@ -1,4 +1,5 @@
-import { LucideIcon } from "lucide-react";
+import { LucideIcon, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 
 /**
  * Props for the ServiceCard component
@@ -10,35 +11,84 @@ interface ServiceCardProps {
   title: string;
   /** Brief description of the service */
   description: string;
+  /** Optional link destination */
+  link?: string;
+  /** Card index for stagger animation */
+  index?: number;
+  /** Whether section is visible for scroll animations */
+  isVisible?: boolean;
 }
 
 /**
  * ServiceCard - Displays a service offering in a card format
  * 
- * Features hover animation and consistent styling for service previews
- * on the homepage and services page.
+ * Features scroll-triggered animations, enhanced hover effects,
+ * and "Learn More" link with smooth transitions.
  * 
  * @example
  * ```tsx
  * <ServiceCard
  *   icon={Monitor}
- *   title="Web Design"
- *   description="Custom websites that convert visitors into customers"
+ *   title="Website Development"
+ *   description="Modern, responsive websites built to scale"
+ *   link="/services#web"
+ *   index={0}
+ *   isVisible={true}
  * />
  * ```
  */
-export default function ServiceCard({ icon: Icon, title, description }: ServiceCardProps) {
+export default function ServiceCard({ 
+  icon: Icon, 
+  title, 
+  description, 
+  link = "#",
+  index = 0,
+  isVisible = false
+}: ServiceCardProps) {
+  const animationDelay = index * 150;
+
   return (
-    <div className="group bg-card border border-card-border rounded-xl p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:border-sidebar-primary hover-elevate" data-testid={`card-service-${title.toLowerCase().replace(/\s+/g, '-')}`}>
-      <div className="flex justify-center mb-6 text-sidebar-primary">
-        <Icon className="w-12 h-12" />
+    <div 
+      className={`group bg-white rounded-2xl p-8 md:p-8 text-center transition-all ${
+        isVisible 
+          ? 'opacity-100 translate-y-0' 
+          : 'opacity-0 translate-y-10'
+      }`}
+      style={{ 
+        transitionDelay: `${animationDelay}ms`,
+        transitionDuration: '800ms',
+        transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        boxShadow: '0 6px 18px rgba(0, 0, 0, 0.05)',
+      }}
+      data-testid={`card-service-${title.toLowerCase().replace(/\s+/g, '-')}`}
+    >
+      <div className="flex justify-center mb-6 text-sidebar-primary transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(244,180,0,0.45)]">
+        <Icon className="w-[52px] h-[52px]" strokeWidth={1.5} />
       </div>
-      <h3 className="font-heading font-semibold text-xl text-card-foreground mb-3">
+      
+      <h3 className="font-heading font-semibold text-xl md:text-2xl text-primary mb-4">
         {title}
       </h3>
-      <p className="text-muted-foreground leading-relaxed">
+      
+      <p className="text-muted-foreground leading-relaxed mb-6" style={{ letterSpacing: '0.2px' }}>
         {description}
       </p>
+
+      <Link 
+        href={link}
+        className="inline-flex items-center gap-2 text-foreground font-medium transition-all duration-300 hover:text-sidebar-primary group/link"
+        data-testid={`link-service-${title.toLowerCase().replace(/\s+/g, '-')}`}
+      >
+        Learn More
+        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-1.5" />
+      </Link>
+
+      <style>{`
+        div[data-testid*="card-service"]:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+      `}</style>
     </div>
   );
 }
