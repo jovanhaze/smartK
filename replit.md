@@ -8,6 +8,18 @@ The application is built with a full-stack TypeScript architecture using React f
 
 ## Recent Changes
 
+**October 26, 2025 - Services Page Overview Section**
+- Created ServicesOverview component (client/src/components/ServicesOverview.tsx) with Webflow-quality two-tier layout
+- Top tier: Left-aligned impact headline "Smart Systems That Save Time, Money, and Build Brands That Scale" + subheadline + BlueGradientOrb decoration (right side with floating dots)
+- Bottom tier: 4-card responsive grid showcasing core services (4→2x2→stacked layout)
+- Service cards: White backgrounds, 20px border radius, soft shadows with gold glow on hover (rgba(244, 180, 0, 0.3))
+- Gold Lucide icons (56px centered): Monitor, Zap, Palette, Rocket with pulse + tilt animations
+- Scroll-triggered IntersectionObserver entrance with staggered 150ms delays per card
+- Card hover effects: scale(1.02), gold shadow glow, icon 5° tilt rotation
+- CSS animations added: pulse-slow/slower, float variants, slide-up-fade, icon-pulse/tilt
+- Accessibility: prefers-reduced-motion support disables all animations
+- Positioned after ServicesHero in ServicesPage.tsx
+
 **October 26, 2025 - Services Page Hero Section**
 - Created new ServicesHero component for Services Page (client/src/components/ServicesHero.tsx)
 - Webflow-quality two-column hero layout with generous 140px vertical spacing
@@ -47,7 +59,8 @@ Preferred communication style: Simple, everyday language.
 - Shared layout components (Header, Footer, Hero, CTASection)
 - Business-specific components (ServiceCard, TeamCard, FAQAccordion, ContactForm)
 - Hero components: Hero (homepage), ServicesHero (services page with geometric sphere), ContactHero (contact page dark hero)
-- Visualization components: SmartKlixSphere (ContactUs 3D network), ServicesSphere (ServicesHero icosahedron)
+- Overview sections: ServicesOverview (services page two-tier layout with impact headline and 4-card grid)
+- Visualization components: SmartKlixSphere (ContactUs 3D network), ServicesSphere (ServicesHero icosahedron), BlueGradientOrb (ServicesOverview decoration)
 - shadcn/ui component library for UI primitives (buttons, cards, dialogs, forms)
 - All components are located in `client/src/components/` with example usage in `client/src/components/examples/`
 
