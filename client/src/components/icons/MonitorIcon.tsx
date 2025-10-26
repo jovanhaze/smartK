@@ -12,8 +12,8 @@ interface MonitorIconProps {
 export default function MonitorIcon({ isVisible = false, className = "" }: MonitorIconProps) {
   return (
     <svg 
-      width="52" 
-      height="52" 
+      width="73" 
+      height="73" 
       viewBox="0 0 52 52" 
       fill="none" 
       xmlns="http://www.w3.org/2000/svg"
