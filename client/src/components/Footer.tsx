@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Left Column - Brand */}
           <div className="space-y-4">
-            <div className="space-y-4 mb-2">
+            <div className="space-y-2 mb-2">
               <img 
                 src={logoWebp} 
                 alt="SmartKlix Logo" 
