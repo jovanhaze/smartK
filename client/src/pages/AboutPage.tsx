@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import AboutHero from "@/components/AboutHero";
+import MissionStorySection from "@/components/MissionStorySection";
 import TeamGrid from "@/components/TeamGrid";
 import ValuesSection from "@/components/ValuesSection";
 import CTASection from "@/components/CTASection";
@@ -50,24 +51,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <AboutHero />
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <h2 className="font-heading font-bold text-4xl text-center text-foreground mb-12">
-            Our Story
-          </h2>
-          <div className="max-w-4xl mx-auto space-y-6 text-lg text-muted-foreground">
-            <p>
-              Smart Klix was founded to help small businesses grow through better websites, smarter automation, and real results online. We bridge the gap between technology and entrepreneurs who don't have time to figure it all out.
-            </p>
-            <p>
-              Our remote team spans across the United States, Mexico, and Canada, bringing together diverse perspectives and expertise to deliver solutions that work in today's competitive digital landscape.
-            </p>
-            <p>
-              We believe every business deserves access to professional digital tools and strategies, regardless of size or budget. That's why we focus on delivering affordable, scalable solutions that grow with your business.
-            </p>
-          </div>
-        </div>
-      </section>
+      <MissionStorySection />
       <TeamGrid members={teamMembers} />
       <ValuesSection />
       <CTASection />
