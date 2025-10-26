@@ -4,7 +4,6 @@ import ServicesPreview from "@/components/ServicesPreview";
 import USPGrid from "@/components/USPGrid";
 import WhyChooseSmartKlix from "@/components/WhyChooseSmartKlix";
 import HowSmartKlixWorks from "@/components/HowSmartKlixWorks";
-import TeamPreview from "@/components/TeamPreview";
 import FAQAccordion from "@/components/FAQAccordion";
 import FreeConsultation from "@/components/FreeConsultation";
 import CTASection from "@/components/CTASection";
@@ -39,7 +38,6 @@ export default function HomePage() {
       <USPGrid />
       <WhyChooseSmartKlix />
       <HowSmartKlixWorks />
-      <TeamPreview />
       <FAQAccordion faqs={homeFaqs} />
       <FreeConsultation />
       <CTASection
