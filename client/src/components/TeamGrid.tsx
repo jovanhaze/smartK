@@ -17,21 +17,30 @@ interface TeamGridProps {
 export default function TeamGrid({ members }: TeamGridProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
     
     setReducedMotion(mediaQuery.matches);
+    setIsMobile(mobileQuery.matches);
 
-    const handleChange = (e: MediaQueryListEvent) => {
+    const handleMotionChange = (e: MediaQueryListEvent) => {
       setReducedMotion(e.matches);
     };
 
-    mediaQuery.addEventListener("change", handleChange);
+    const handleMobileChange = (e: MediaQueryListEvent) => {
+      setIsMobile(e.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleMotionChange);
+    mobileQuery.addEventListener("change", handleMobileChange);
 
     return () => {
-      mediaQuery.removeEventListener("change", handleChange);
+      mediaQuery.removeEventListener("change", handleMotionChange);
+      mobileQuery.removeEventListener("change", handleMobileChange);
     };
   }, []);
 
@@ -66,18 +75,20 @@ export default function TeamGrid({ members }: TeamGridProps) {
     }
   ];
 
+  const shouldAnimate = !reducedMotion && !isMobile;
+
   return (
     <section 
       id="team-section" 
       ref={sectionRef}
       className="relative py-20 bg-gradient-to-b from-white via-blue-50/30 to-amber-50/20 overflow-hidden"
     >
-      <NetworkBackground />
+      {shouldAnimate && <NetworkBackground />}
       
       <div className="container mx-auto px-4 relative z-10">
         <div 
           className={`text-center mb-16 transition-all duration-700 ${
-            isVisible && !reducedMotion ? "opacity-100 translate-y-0" : reducedMotion ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            isVisible && shouldAnimate ? "opacity-100 translate-y-0" : !shouldAnimate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
           <h2 
@@ -101,7 +112,7 @@ export default function TeamGrid({ members }: TeamGridProps) {
               member={member}
               index={index}
               isVisible={isVisible}
-              reducedMotion={reducedMotion}
+              shouldAnimate={shouldAnimate}
             />
           ))}
         </div>
@@ -154,19 +165,19 @@ interface TeamMemberCardProps {
   member: TeamMember & { isAI?: boolean };
   index: number;
   isVisible: boolean;
-  reducedMotion: boolean;
+  shouldAnimate: boolean;
 }
 
-function TeamMemberCard({ member, index, isVisible, reducedMotion }: TeamMemberCardProps) {
+function TeamMemberCard({ member, index, isVisible, shouldAnimate }: TeamMemberCardProps) {
   const [showTooltip, setShowTooltip] = useState(false);
-  const delay = reducedMotion ? 0 : index * 200;
+  const delay = shouldAnimate ? index * 200 : 0;
 
   return (
     <div
       className={`relative group transition-all duration-700 ${
-        isVisible && !reducedMotion
+        isVisible && shouldAnimate
           ? "opacity-100 translate-y-0"
-          : reducedMotion
+          : !shouldAnimate
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-8"
       }`}
