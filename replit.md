@@ -8,6 +8,21 @@ The application is built with a full-stack TypeScript architecture using React f
 
 ## Recent Changes
 
+**October 26, 2025 - Website Development Section**
+- Created WebDevelopmentSection component (client/src/components/WebDevelopmentSection.tsx) with premium Webflow-quality design
+- Two-column 40/60 layout: text content left (40%), 3D device mockups right (60%)
+- FloatingDeviceMockups sub-component: desktop (400px), tablet (280px), mobile (140px) with z-index layering
+- 3D perspective transforms (rotateY, rotateX) with independent floating animations (8s, 7s, 6s loops)
+- CodeOverlay background layer with scrolling code snippets (opacity 0.05, 20s loop)
+- Multi-layer scroll parallax: background moves at 50% speed, mockups at 100% speed for depth perception
+- Light sweep diagonal gradient animation (10s ease-in-out infinite loop)
+- IntersectionObserver entrance animations: fade + slide-up with staggered delays (text 0.3s, mockups 0.5s)
+- Gold CTA button with hover glow (box-shadow) and lift effect (translateY)
+- Performance optimizations: requestAnimationFrame, will-change hints, passive scroll listeners
+- Responsive mobile layout: single column, reduced device sizes, adaptive breakpoints
+- Accessibility: prefers-reduced-motion support disables all animations and parallax
+- Positioned in ServicesPage after ServicesOverview, before ProcessSteps
+
 **October 26, 2025 - Services Page Overview Section**
 - Created ServicesOverview component (client/src/components/ServicesOverview.tsx) with Webflow-quality two-tier layout
 - Top tier: Left-aligned impact headline "Smart Systems That Save Time, Money, and Build Brands That Scale" + subheadline + BlueGradientOrb decoration (right side with floating dots)
@@ -60,7 +75,8 @@ Preferred communication style: Simple, everyday language.
 - Business-specific components (ServiceCard, TeamCard, FAQAccordion, ContactForm)
 - Hero components: Hero (homepage), ServicesHero (services page with geometric sphere), ContactHero (contact page dark hero)
 - Overview sections: ServicesOverview (services page two-tier layout with impact headline and 4-card grid)
-- Visualization components: SmartKlixSphere (ContactUs 3D network), ServicesSphere (ServicesHero icosahedron), BlueGradientOrb (ServicesOverview decoration)
+- Premium sections: WebDevelopmentSection (3D device mockups with multi-layer parallax and floating animations)
+- Visualization components: SmartKlixSphere (ContactUs 3D network), ServicesSphere (ServicesHero icosahedron), BlueGradientOrb (ServicesOverview decoration), FloatingDeviceMockups (WebDevelopmentSection 3D devices), CodeOverlay (WebDevelopmentSection scrolling code background)
 - shadcn/ui component library for UI primitives (buttons, cards, dialogs, forms)
 - All components are located in `client/src/components/` with example usage in `client/src/components/examples/`
 
