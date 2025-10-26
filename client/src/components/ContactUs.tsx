@@ -1,6 +1,11 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Mail, MessageCircle, Share2, TrendingUp } from "lucide-react";
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 /**
  * CommunicationNetwork - Animated communication-themed network
@@ -58,17 +63,17 @@ function CommunicationNetwork() {
         }
 
         .comm-node.gold {
-          background: radial-gradient(circle, #F4B400 0%, #FFD95A 80%);
-          border: 2px solid rgba(244, 180, 0, 0.3);
-          box-shadow: 0 0 20px rgba(244, 180, 0, 0.6), 0 0 30px rgba(244, 180, 0, 0.3);
-          color: #0D1B2A;
+          background: hsl(var(--sidebar-primary));
+          border: 2px solid hsl(var(--sidebar-primary) / 0.3);
+          box-shadow: 0 0 20px hsl(var(--sidebar-primary) / 0.6), 0 0 30px hsl(var(--sidebar-primary) / 0.3);
+          color: hsl(var(--card-foreground));
         }
 
         .comm-node.blue {
-          background: radial-gradient(circle, #60A5FA 0%, #93C5FD 80%);
-          border: 2px solid rgba(96, 165, 250, 0.3);
-          box-shadow: 0 0 20px rgba(96, 165, 250, 0.5), 0 0 30px rgba(96, 165, 250, 0.2);
-          color: #0D1B2A;
+          background: hsl(var(--primary));
+          border: 2px solid hsl(var(--primary) / 0.3);
+          box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 30px hsl(var(--primary) / 0.2);
+          color: hsl(var(--card-foreground));
         }
 
         @keyframes nodeFloat {
@@ -90,7 +95,7 @@ function CommunicationNetwork() {
         }
 
         .network-line {
-          stroke: rgba(244, 180, 0, 0.45);
+          stroke: hsl(var(--sidebar-primary) / 0.45);
           stroke-width: 2;
           animation: linePulse 4s ease-in-out infinite;
         }
@@ -142,6 +147,7 @@ function CommunicationNetwork() {
 export default function ContactUs() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const [, setLocation] = useLocation();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -170,7 +176,7 @@ export default function ContactUs() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    window.location.href = '/contact';
+    setLocation('/contact');
   };
 
   return (
@@ -181,9 +187,8 @@ export default function ContactUs() {
       data-testid="section-contact-us"
     >
       <motion.div 
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-background to-muted/20"
         style={{ 
-          background: 'linear-gradient(to bottom, #FFFFFF, #F9FAFB)',
           y: parallaxY
         }}
       />
@@ -240,74 +245,64 @@ export default function ContactUs() {
                 delay: 0.3
               }}
               onSubmit={handleSubmit}
-              className="contact-form-card bg-card rounded-xl p-8 space-y-5"
+              className="bg-card rounded-xl p-8 space-y-5 shadow-lg"
             >
-              <div className="form-field">
-                <label htmlFor="name" className="block text-sm font-medium text-card-foreground mb-2">
-                  Name
-                </label>
-                <input
+              <div className="space-y-2">
+                <Label htmlFor="name">Name</Label>
+                <Input
                   type="text"
                   id="name"
                   name="name"
                   required
                   data-testid="input-name"
-                  className="form-input w-full px-4 py-3 rounded-lg border border-border bg-background text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sidebar-primary/50 focus:border-sidebar-primary transition-all duration-200"
                   placeholder="Your name"
                 />
               </div>
 
-              <div className="form-field">
-                <label htmlFor="email" className="block text-sm font-medium text-card-foreground mb-2">
-                  Email Address
-                </label>
-                <input
+              <div className="space-y-2">
+                <Label htmlFor="email">Email Address</Label>
+                <Input
                   type="email"
                   id="email"
                   name="email"
                   required
                   data-testid="input-email"
-                  className="form-input w-full px-4 py-3 rounded-lg border border-border bg-background text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sidebar-primary/50 focus:border-sidebar-primary transition-all duration-200"
                   placeholder="your@email.com"
                 />
               </div>
 
-              <div className="form-field">
-                <label htmlFor="phone" className="block text-sm font-medium text-card-foreground mb-2">
-                  Phone Number
-                </label>
-                <input
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone Number</Label>
+                <Input
                   type="tel"
                   id="phone"
                   name="phone"
                   data-testid="input-phone"
-                  className="form-input w-full px-4 py-3 rounded-lg border border-border bg-background text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sidebar-primary/50 focus:border-sidebar-primary transition-all duration-200"
                   placeholder="(123) 456-7890"
                 />
               </div>
 
-              <div className="form-field">
-                <label htmlFor="message" className="block text-sm font-medium text-card-foreground mb-2">
-                  Message
-                </label>
-                <textarea
+              <div className="space-y-2">
+                <Label htmlFor="message">Message</Label>
+                <Textarea
                   id="message"
                   name="message"
                   rows={4}
                   required
                   data-testid="input-message"
-                  className="form-input w-full px-4 py-3 rounded-lg border border-border bg-background text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sidebar-primary/50 focus:border-sidebar-primary transition-all duration-200 resize-none"
                   placeholder="Tell us about your project..."
+                  className="resize-none"
                 />
               </div>
 
-              <button
+              <Button
                 type="submit"
                 data-testid="button-send-message"
-                className="submit-button w-full bg-sidebar-primary text-card-foreground font-heading font-semibold px-8 py-4 rounded-lg transition-all duration-300"
+                className="w-full bg-sidebar-primary text-card-foreground font-heading font-semibold"
+                size="lg"
               >
                 Send Message →
-              </button>
+              </Button>
             </motion.form>
           </motion.div>
 
@@ -327,25 +322,6 @@ export default function ContactUs() {
         </div>
       </div>
 
-      <style>{`
-        .contact-form-card {
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-        }
-
-        .submit-button {
-          box-shadow: 0 4px 12px rgba(244, 180, 0, 0.3);
-        }
-
-        .submit-button:hover {
-          box-shadow: 0 6px 20px rgba(244, 180, 0, 0.5);
-          transform: translateY(-2px);
-          filter: brightness(1.05);
-        }
-
-        .submit-button:active {
-          transform: translateY(0);
-        }
-      `}</style>
     </section>
   );
 }
