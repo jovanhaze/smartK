@@ -1,6 +1,5 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Mail, MessageCircle, Share2, TrendingUp } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,130 +7,198 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
 /**
- * CommunicationNetwork - Animated communication-themed network
+ * SmartKlixSphere - Premium 3D network sphere visualization
+ * 
+ * Features a sophisticated sphere of interconnected nodes with ambient glow effects.
+ * Gold and navy color palette with slow, elegant animations.
  */
-function CommunicationNetwork() {
+function SmartKlixSphere() {
   return (
-    <div className="relative w-full h-[400px] flex items-center justify-center">
-      <div className="network-container">
-        {/* Communication icons as nodes */}
-        <div className="comm-node gold" style={{ top: '20%', left: '50%', animationDelay: '0s' }}>
-          <Mail size={20} />
-        </div>
-        <div className="comm-node blue" style={{ top: '45%', left: '25%', animationDelay: '0.5s' }}>
-          <MessageCircle size={20} />
-        </div>
-        <div className="comm-node gold" style={{ top: '70%', left: '50%', animationDelay: '1s' }}>
-          <TrendingUp size={20} />
-        </div>
-        <div className="comm-node blue" style={{ top: '45%', left: '75%', animationDelay: '1.5s' }}>
-          <Share2 size={20} />
-        </div>
+    <div className="relative w-full h-[500px] flex items-center justify-center">
+      <div className="sphere-container">
+        <svg className="sphere-svg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            {/* Gold glow filter */}
+            <filter id="goldGlow">
+              <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            
+            {/* Navy glow filter */}
+            <filter id="navyGlow">
+              <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
 
-        {/* Connecting lines */}
-        <svg className="connection-network" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
-          <line className="network-line" x1="200" y1="80" x2="100" y2="180" />
-          <line className="network-line" x1="200" y1="80" x2="300" y2="180" />
-          <line className="network-line" x1="100" y1="180" x2="200" y2="280" />
-          <line className="network-line" x1="300" y1="180" x2="200" y2="280" />
-          <line className="network-line" x1="100" y1="180" x2="300" y2="180" />
+            {/* Animated gradient for glow pulse */}
+            <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" className="pulse-stop-1">
+                <animate attributeName="stop-color" values="#F4C430;#0D1B2A;#F4C430" dur="6s" repeatCount="indefinite" />
+              </stop>
+              <stop offset="100%" className="pulse-stop-2">
+                <animate attributeName="stop-color" values="#0D1B2A;#F4C430;#0D1B2A" dur="6s" repeatCount="indefinite" />
+              </stop>
+            </linearGradient>
+          </defs>
+
+          {/* Connection lines - creating sphere effect */}
+          <g className="connection-lines">
+            {/* Horizontal rings */}
+            <ellipse className="orbit-ring ring-1" cx="250" cy="250" rx="180" ry="60" />
+            <ellipse className="orbit-ring ring-2" cx="250" cy="250" rx="180" ry="120" />
+            <ellipse className="orbit-ring ring-3" cx="250" cy="250" rx="180" ry="180" />
+            
+            {/* Vertical rings */}
+            <ellipse className="orbit-ring ring-4" cx="250" cy="250" rx="60" ry="180" />
+            <ellipse className="orbit-ring ring-5" cx="250" cy="250" rx="120" ry="180" />
+            
+            {/* Diagonal connection lines */}
+            <line className="connect-line line-1" x1="250" y1="70" x2="130" y2="190" />
+            <line className="connect-line line-2" x1="250" y1="70" x2="370" y2="190" />
+            <line className="connect-line line-3" x1="130" y1="310" x2="250" y2="430" />
+            <line className="connect-line line-4" x1="370" y1="310" x2="250" y2="430" />
+            <line className="connect-line line-5" x1="70" y1="250" x2="190" y2="250" />
+            <line className="connect-line line-6" x1="310" y1="250" x2="430" y2="250" />
+          </g>
+
+          {/* Nodes */}
+          <g className="sphere-nodes">
+            {/* Top node - gold */}
+            <circle className="sphere-node node-gold node-1" cx="250" cy="70" r="14" filter="url(#goldGlow)" />
+            
+            {/* Upper ring - alternating */}
+            <circle className="sphere-node node-navy node-2" cx="130" cy="130" r="10" filter="url(#navyGlow)" />
+            <circle className="sphere-node node-gold node-3" cx="370" cy="130" r="10" filter="url(#goldGlow)" />
+            
+            {/* Middle ring - gold emphasis */}
+            <circle className="sphere-node node-gold node-4" cx="70" cy="250" r="12" filter="url(#goldGlow)" />
+            <circle className="sphere-node node-navy node-5" cx="250" cy="250" r="16" filter="url(#navyGlow)" />
+            <circle className="sphere-node node-gold node-6" cx="430" cy="250" r="12" filter="url(#goldGlow)" />
+            
+            {/* Lower ring - alternating */}
+            <circle className="sphere-node node-navy node-7" cx="130" cy="370" r="10" filter="url(#navyGlow)" />
+            <circle className="sphere-node node-gold node-8" cx="370" cy="370" r="10" filter="url(#goldGlow)" />
+            
+            {/* Bottom node - gold */}
+            <circle className="sphere-node node-gold node-9" cx="250" cy="430" r="14" filter="url(#goldGlow)" />
+          </g>
         </svg>
-
-        {/* Label */}
-        <div className="network-label">Chat</div>
       </div>
 
       <style>{`
-        .network-container {
+        .sphere-container {
           position: relative;
           width: 100%;
           height: 100%;
-          max-width: 400px;
+          max-width: 500px;
+          animation: sphereRotate 8s ease-in-out infinite;
         }
 
-        .comm-node {
-          position: absolute;
-          width: 60px;
-          height: 60px;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transform: translate(-50%, -50%);
-          animation: nodeFloat 6s ease-in-out infinite;
-          z-index: 2;
-        }
-
-        .comm-node.gold {
-          background: hsl(var(--sidebar-primary));
-          border: 2px solid hsl(var(--sidebar-primary) / 0.3);
-          box-shadow: 0 0 20px hsl(var(--sidebar-primary) / 0.6), 0 0 30px hsl(var(--sidebar-primary) / 0.3);
-          color: hsl(var(--card-foreground));
-        }
-
-        .comm-node.blue {
-          background: hsl(var(--primary));
-          border: 2px solid hsl(var(--primary) / 0.3);
-          box-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 30px hsl(var(--primary) / 0.2);
-          color: hsl(var(--card-foreground));
-        }
-
-        @keyframes nodeFloat {
-          0%, 100% {
-            transform: translate(-50%, -50%) translateY(0px);
-          }
-          50% {
-            transform: translate(-50%, -50%) translateY(-15px);
-          }
-        }
-
-        .connection-network {
-          position: absolute;
-          inset: 0;
+        .sphere-svg {
           width: 100%;
           height: 100%;
-          pointer-events: none;
-          z-index: 1;
         }
 
-        .network-line {
-          stroke: hsl(var(--sidebar-primary) / 0.45);
-          stroke-width: 2;
-          animation: linePulse 4s ease-in-out infinite;
-        }
-
-        @keyframes linePulse {
+        @keyframes sphereRotate {
           0%, 100% {
-            opacity: 0.5;
+            transform: rotateY(0deg) rotateX(5deg);
           }
           50% {
-            opacity: 0.85;
+            transform: rotateY(10deg) rotateX(-5deg);
           }
         }
 
-        .network-label {
-          position: absolute;
-          bottom: 10%;
-          left: 50%;
-          transform: translateX(-50%);
-          font-family: 'Poppins', sans-serif;
-          font-weight: 600;
-          font-size: 1.125rem;
-          color: hsl(var(--muted-foreground));
-          z-index: 3;
+        /* Orbit rings */
+        .orbit-ring {
+          fill: none;
+          stroke: hsl(var(--sidebar-primary) / 0.15);
+          stroke-width: 1.5;
         }
 
-        /* Rotating container effect */
-        .network-container {
-          animation: slowSpin 80s linear infinite;
-        }
+        .ring-1 { animation: ringPulse 6s ease-in-out infinite; }
+        .ring-2 { animation: ringPulse 6s ease-in-out infinite 1s; }
+        .ring-3 { animation: ringPulse 6s ease-in-out infinite 2s; }
+        .ring-4 { animation: ringPulse 6s ease-in-out infinite 3s; }
+        .ring-5 { animation: ringPulse 6s ease-in-out infinite 4s; }
 
-        @keyframes slowSpin {
-          from {
-            transform: rotate(0deg);
+        @keyframes ringPulse {
+          0%, 100% {
+            opacity: 0.3;
+            stroke-width: 1.5;
           }
-          to {
-            transform: rotate(360deg);
+          50% {
+            opacity: 0.7;
+            stroke-width: 2;
+          }
+        }
+
+        /* Connection lines */
+        .connect-line {
+          stroke: hsl(var(--sidebar-primary) / 0.4);
+          stroke-width: 2;
+          stroke-linecap: round;
+        }
+
+        .line-1 { animation: lineGlow 7s ease-in-out infinite; }
+        .line-2 { animation: lineGlow 7s ease-in-out infinite 1s; }
+        .line-3 { animation: lineGlow 7s ease-in-out infinite 2s; }
+        .line-4 { animation: lineGlow 7s ease-in-out infinite 3s; }
+        .line-5 { animation: lineGlow 7s ease-in-out infinite 4s; }
+        .line-6 { animation: lineGlow 7s ease-in-out infinite 5s; }
+
+        @keyframes lineGlow {
+          0%, 100% {
+            opacity: 0.3;
+            stroke: hsl(var(--sidebar-primary) / 0.3);
+          }
+          50% {
+            opacity: 0.8;
+            stroke: hsl(var(--sidebar-primary) / 0.8);
+          }
+        }
+
+        /* Sphere nodes */
+        .sphere-node {
+          transition: all 0.3s ease;
+        }
+
+        .node-gold {
+          fill: hsl(45 93% 58%);
+          stroke: hsl(45 93% 68%);
+          stroke-width: 2;
+        }
+
+        .node-navy {
+          fill: hsl(210 60% 15%);
+          stroke: hsl(210 60% 25%);
+          stroke-width: 2;
+        }
+
+        /* Pulsing animation for nodes */
+        .node-1 { animation: nodePulse 6s ease-in-out infinite; }
+        .node-2 { animation: nodePulse 6s ease-in-out infinite 0.5s; }
+        .node-3 { animation: nodePulse 6s ease-in-out infinite 1s; }
+        .node-4 { animation: nodePulse 6s ease-in-out infinite 1.5s; }
+        .node-5 { animation: nodePulse 6s ease-in-out infinite 2s; }
+        .node-6 { animation: nodePulse 6s ease-in-out infinite 2.5s; }
+        .node-7 { animation: nodePulse 6s ease-in-out infinite 3s; }
+        .node-8 { animation: nodePulse 6s ease-in-out infinite 3.5s; }
+        .node-9 { animation: nodePulse 6s ease-in-out infinite 4s; }
+
+        @keyframes nodePulse {
+          0%, 100% {
+            opacity: 0.7;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.15);
           }
         }
       `}</style>
@@ -306,7 +373,7 @@ export default function ContactUs() {
             </motion.form>
           </motion.div>
 
-          {/* Right Column - Animated Communication Network */}
+          {/* Right Column - SmartKlix Sphere */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
@@ -317,7 +384,7 @@ export default function ContactUs() {
             }}
             className="hidden md:block"
           >
-            <CommunicationNetwork />
+            <SmartKlixSphere />
           </motion.div>
         </div>
       </div>
