@@ -49,42 +49,54 @@ export default function ServiceCard({
 
   return (
     <div 
-      className={`group bg-white rounded-2xl p-8 md:p-8 text-center transition-all ${
+      className={`service-card-wrapper ${
         isVisible 
           ? 'opacity-100 translate-y-0' 
           : 'opacity-0 translate-y-10'
       }`}
       style={{ 
-        transitionDelay: `${animationDelay}ms`,
-        transitionDuration: '800ms',
-        transitionTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
-        boxShadow: '0 6px 18px rgba(0, 0, 0, 0.05)',
-      }}
+        '--stagger-delay': `${animationDelay}ms`,
+      } as React.CSSProperties}
       data-testid={`card-service-${title.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <div className="flex justify-center mb-6 text-sidebar-primary transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(244,180,0,0.45)]">
-        <Icon className="w-[52px] h-[52px]" strokeWidth={1.5} />
-      </div>
-      
-      <h3 className="font-heading font-semibold text-xl md:text-2xl text-primary mb-4">
-        {title}
-      </h3>
-      
-      <p className="text-muted-foreground leading-relaxed mb-6" style={{ letterSpacing: '0.2px' }}>
-        {description}
-      </p>
+      <div className="service-card group bg-white rounded-2xl p-8 md:p-8 text-center">
+        <div className="flex justify-center mb-6 text-sidebar-primary transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(244,180,0,0.45)]">
+          <Icon className="w-[52px] h-[52px]" strokeWidth={1.5} />
+        </div>
+        
+        <h3 className="font-heading font-semibold text-xl md:text-2xl text-primary mb-4">
+          {title}
+        </h3>
+        
+        <p className="text-muted-foreground leading-relaxed mb-6" style={{ letterSpacing: '0.2px' }}>
+          {description}
+        </p>
 
-      <Link 
-        href={link}
-        className="inline-flex items-center gap-2 text-foreground font-medium transition-all duration-300 hover:text-sidebar-primary group/link"
-        data-testid={`link-service-${title.toLowerCase().replace(/\s+/g, '-')}`}
-      >
-        Learn More
-        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-1.5" />
-      </Link>
+        <Link 
+          href={link}
+          className="inline-flex items-center gap-2 text-foreground font-medium transition-all duration-300 hover:text-sidebar-primary group/link"
+          data-testid={`link-service-${title.toLowerCase().replace(/\s+/g, '-')}`}
+        >
+          Learn More
+          <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-1.5" />
+        </Link>
+      </div>
 
       <style>{`
-        div[data-testid*="card-service"]:hover {
+        .service-card-wrapper {
+          transition: 
+            opacity 800ms cubic-bezier(0.25, 0.1, 0.25, 1) var(--stagger-delay),
+            transform 800ms cubic-bezier(0.25, 0.1, 0.25, 1) var(--stagger-delay);
+        }
+        
+        .service-card {
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+          transition: 
+            transform 300ms cubic-bezier(0.25, 0.1, 0.25, 1),
+            box-shadow 300ms cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        
+        .service-card:hover {
           transform: translateY(-8px);
           box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
         }
