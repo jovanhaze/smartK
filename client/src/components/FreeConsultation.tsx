@@ -3,122 +3,207 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 
+type Node3D = {
+  x: number;
+  y: number;
+  z: number;
+  originalX: number;
+  originalY: number;
+  originalZ: number;
+  size: number;
+  isGold: boolean;
+};
+
 /**
- * ParticleNetwork - Animated network visualization
+ * SmartKlixSphere3D - Premium 3D network sphere with real projection mathematics
+ * 
+ * Features 18 fibonacci-distributed nodes with true 3D rotation using rotation matrices
+ * and perspective projection. Nodes are depth-sorted for proper rendering order.
  */
-function ParticleNetwork() {
+function SmartKlixSphere3D() {
+  const [nodes, setNodes] = useState<Node3D[]>([]);
+  const animationRef = useRef<number>();
+
+  useEffect(() => {
+    const generateSphereNodes = (): Node3D[] => {
+      const nodeCount = 18;
+      const nodes: Node3D[] = [];
+      const goldenRatio = (1 + Math.sqrt(5)) / 2;
+      const angleIncrement = Math.PI * 2 * goldenRatio;
+
+      for (let i = 0; i < nodeCount; i++) {
+        const t = i / nodeCount;
+        const inclination = Math.acos(1 - 2 * t);
+        const azimuth = angleIncrement * i;
+
+        const radius = 1.5;
+        const x = Math.sin(inclination) * Math.cos(azimuth) * radius;
+        const y = Math.sin(inclination) * Math.sin(azimuth) * radius;
+        const z = Math.cos(inclination) * radius;
+
+        nodes.push({
+          x,
+          y,
+          z,
+          originalX: x,
+          originalY: y,
+          originalZ: z,
+          size: i % 4 === 0 ? 16 : i % 3 === 0 ? 12 : 10,
+          isGold: i % 3 !== 2
+        });
+      }
+      return nodes;
+    };
+
+    const initialNodes = generateSphereNodes();
+    setNodes(initialNodes);
+
+    let startTime = Date.now();
+
+    const animate = () => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      const rotationY = (elapsed / 10) * Math.PI * 2;
+      const rotationX = Math.sin(elapsed / 10) * 0.26;
+
+      const cosY = Math.cos(rotationY);
+      const sinY = Math.sin(rotationY);
+      const cosX = Math.cos(rotationX);
+      const sinX = Math.sin(rotationX);
+
+      const rotatedNodes = initialNodes.map(node => {
+        let x = node.originalX;
+        let y = node.originalY;
+        let z = node.originalZ;
+
+        const tempZ = z * cosY - x * sinY;
+        const tempX = z * sinY + x * cosY;
+        z = tempZ;
+        x = tempX;
+
+        const tempY = y * cosX - z * sinX;
+        const tempZ2 = y * sinX + z * cosX;
+        y = tempY;
+        z = tempZ2;
+
+        const scale = 4 / (4 + z);
+        const projectedX = x * scale * 100;
+        const projectedY = y * scale * 100;
+
+        return {
+          ...node,
+          x: projectedX,
+          y: projectedY,
+          z,
+          size: node.size * scale
+        };
+      });
+
+      rotatedNodes.sort((a, b) => a.z - b.z);
+      setNodes(rotatedNodes);
+      animationRef.current = requestAnimationFrame(animate);
+    };
+
+    animationRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, []);
+
+  const connections = nodes.flatMap((node1, i) =>
+    nodes.slice(i + 1).map((_, j) => {
+      const actualJ = i + 1 + j;
+      const node2 = nodes[actualJ];
+      const distance = Math.sqrt(
+        Math.pow(node2.originalX - node1.originalX, 2) +
+        Math.pow(node2.originalY - node1.originalY, 2) +
+        Math.pow(node2.originalZ - node1.originalZ, 2)
+      );
+      return distance < 0.9 ? [i, actualJ] : null;
+    }).filter(Boolean) as [number, number][]
+  );
+
   return (
-    <div className="relative w-full h-[400px] flex items-center justify-center">
-      <div className="particle-container">
-        {/* Central cluster of nodes */}
-        <div className="particle gold" style={{ top: '50%', left: '50%', animationDelay: '0s' }}></div>
-        <div className="particle blue" style={{ top: '30%', left: '45%', animationDelay: '0.5s' }}></div>
-        <div className="particle gold" style={{ top: '70%', left: '55%', animationDelay: '1s' }}></div>
-        <div className="particle blue" style={{ top: '40%', left: '65%', animationDelay: '1.5s' }}></div>
-        <div className="particle gold" style={{ top: '60%', left: '35%', animationDelay: '2s' }}></div>
-        <div className="particle blue" style={{ top: '25%', left: '60%', animationDelay: '2.5s' }}></div>
-        <div className="particle gold" style={{ top: '75%', left: '40%', animationDelay: '3s' }}></div>
-        <div className="particle blue" style={{ top: '35%', left: '30%', animationDelay: '3.5s' }}></div>
-        <div className="particle gold" style={{ top: '65%', left: '70%', animationDelay: '4s' }}></div>
-        <div className="particle blue" style={{ top: '45%', left: '25%', animationDelay: '0.8s' }}></div>
-        <div className="particle gold" style={{ top: '55%', left: '75%', animationDelay: '1.3s' }}></div>
-        <div className="particle blue" style={{ top: '20%', left: '50%', animationDelay: '1.8s' }}></div>
-        <div className="particle gold" style={{ top: '80%', left: '50%', animationDelay: '2.3s' }}></div>
-        <div className="particle blue" style={{ top: '50%', left: '20%', animationDelay: '2.8s' }}></div>
-        <div className="particle gold" style={{ top: '50%', left: '80%', animationDelay: '3.3s' }}></div>
+    <div className="relative w-full h-[500px] flex items-center justify-center">
+      <svg
+        viewBox="0 0 500 500"
+        preserveAspectRatio="xMidYMid meet"
+        className="w-full h-full"
+      >
+        <defs>
+          <filter id="goldGlowConsult" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          
+          <filter id="navyGlowConsult" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
 
-        {/* Connection lines */}
-        <svg className="connection-lines" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
-          <line className="connection" x1="200" y1="200" x2="180" y2="120" />
-          <line className="connection" x1="200" y1="200" x2="220" y2="280" />
-          <line className="connection" x1="200" y1="200" x2="260" y2="160" />
-          <line className="connection" x1="200" y1="200" x2="140" y2="240" />
-          <line className="connection" x1="180" y1="120" x2="240" y2="100" />
-          <line className="connection" x1="220" y1="280" x2="160" y2="300" />
-          <line className="connection" x1="260" y1="160" x2="280" y2="260" />
-          <line className="connection" x1="140" y1="240" x2="120" y2="140" />
-          <line className="connection" x1="240" y1="100" x2="300" y2="180" />
-          <line className="connection" x1="160" y1="300" x2="100" y2="200" />
-          <line className="connection" x1="280" y1="260" x2="320" y2="200" />
-          <line className="connection" x1="120" y1="140" x2="80" y2="200" />
-        </svg>
-      </div>
+          <radialGradient id="goldGradientConsult">
+            <stop offset="0%" stopColor="#F4C430" stopOpacity="1"/>
+            <stop offset="100%" stopColor="#FFD700" stopOpacity="0.8"/>
+          </radialGradient>
 
-      <style>{`
-        .particle-container {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          max-width: 400px;
-        }
+          <radialGradient id="navyGradientConsult">
+            <stop offset="0%" stopColor="#1a3a5c" stopOpacity="1"/>
+            <stop offset="100%" stopColor="#0D1B2A" stopOpacity="0.9"/>
+          </radialGradient>
+        </defs>
 
-        .particle {
-          position: absolute;
-          width: 14px;
-          height: 14px;
-          border-radius: 50%;
-          transform: translate(-50%, -50%);
-          animation: particleFloat 6s ease-in-out infinite;
-        }
+        <g>
+          {connections.map(([i, j]) => {
+            const node1 = nodes[i];
+            const node2 = nodes[j];
+            if (!node1 || !node2) return null;
 
-        .particle.gold {
-          background: radial-gradient(circle, #F4B400 0%, #FFD95A 80%);
-          box-shadow: 0 0 16px rgba(244, 180, 0, 0.8), 0 0 24px rgba(244, 180, 0, 0.4);
-        }
+            const avgZ = (node1.z + node2.z) / 2;
+            const opacity = (avgZ + 2) / 4 * 0.4 + 0.1;
+            
+            return (
+              <line
+                key={`conn-${i}-${j}`}
+                x1={250 + node1.x}
+                y1={250 + node1.y}
+                x2={250 + node2.x}
+                y2={250 + node2.y}
+                stroke="#F4C430"
+                strokeWidth="1.5"
+                strokeOpacity={opacity}
+                strokeLinecap="round"
+              />
+            );
+          })}
 
-        .particle.blue {
-          background: radial-gradient(circle, #60A5FA 0%, #93C5FD 80%);
-          box-shadow: 0 0 16px rgba(96, 165, 250, 0.7), 0 0 24px rgba(96, 165, 250, 0.3);
-        }
+          {nodes.map((node, i) => {
+            const pulseOffset = (Date.now() / 1000 + i * 0.2) % 2;
+            const pulseScale = 1 + Math.sin(pulseOffset * Math.PI) * 0.12;
+            const opacity = (node.z + 2) / 4 * 0.5 + 0.5;
 
-        @keyframes particleFloat {
-          0%, 100% {
-            transform: translate(-50%, -50%) translateY(0px);
-            opacity: 0.8;
-          }
-          50% {
-            transform: translate(-50%, -50%) translateY(-12px);
-            opacity: 1;
-          }
-        }
-
-        .connection-lines {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          pointer-events: none;
-        }
-
-        .connection {
-          stroke: rgba(244, 180, 0, 0.45);
-          stroke-width: 1.5;
-          animation: connectionPulse 4s ease-in-out infinite;
-        }
-
-        @keyframes connectionPulse {
-          0%, 100% {
-            opacity: 0.5;
-          }
-          50% {
-            opacity: 0.85;
-          }
-        }
-
-        /* Rotating container effect */
-        .particle-container {
-          animation: slowRotate 60s linear infinite;
-        }
-
-        @keyframes slowRotate {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-      `}</style>
+            return (
+              <circle
+                key={`node-${i}`}
+                cx={250 + node.x}
+                cy={250 + node.y}
+                r={node.size * pulseScale}
+                fill={node.isGold ? "url(#goldGradientConsult)" : "url(#navyGradientConsult)"}
+                filter={node.isGold ? "url(#goldGlowConsult)" : "url(#navyGlowConsult)"}
+                opacity={opacity}
+              />
+            );
+          })}
+        </g>
+      </svg>
     </div>
   );
 }
@@ -243,7 +328,7 @@ export default function FreeConsultation() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column - Animated Network */}
+          {/* Right Column - SmartKlix 3D Sphere */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
@@ -254,7 +339,7 @@ export default function FreeConsultation() {
             }}
             className="hidden md:block"
           >
-            <ParticleNetwork />
+            <SmartKlixSphere3D />
           </motion.div>
         </div>
       </div>
