@@ -226,7 +226,7 @@ export default function WhyChooseSmartKlix() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-heading font-bold text-4xl md:text-5xl text-card-foreground mb-4">
-            Why Choose SmartKlix
+            Why Choose Smart&nbsp;Klix
           </h2>
           <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
             We combine modern design, automation expertise, and built-in SEO systems to help small businesses scale faster and smarter.

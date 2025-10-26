@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const faqData = [
   {
     question: "Are the audits really free?",
-    answer: "Yes — your first audit is completely free. We'll set up a quick call to understand your goals, evaluate your current setup, and show how SmartKlix can improve your systems."
+    answer: "Yes — your first audit is completely free. We'll set up a quick call to understand your goals, evaluate your current setup, and show how Smart Klix can improve your systems."
   },
   {
     question: "How does pricing work?",
@@ -28,7 +28,7 @@ const faqData = [
   },
   {
     question: "Do you only build websites?",
-    answer: "No — SmartKlix also provides automation, CRM integrations, SEO, and digital branding. We build complete digital systems, not just websites."
+    answer: "No — Smart Klix also provides automation, CRM integrations, SEO, and digital branding. We build complete digital systems, not just websites."
   },
   {
     question: "How long does a typical project take?",

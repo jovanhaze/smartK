@@ -20,12 +20,12 @@ export default function Footer() {
             <div className="space-y-2 mb-2">
               <img 
                 src={logoWebp} 
-                alt="SmartKlix Logo" 
+                alt="Smart Klix Logo" 
                 className="w-32 md:w-36 max-w-[160px] h-auto logo-float"
                 data-testid="img-footer-logo"
               />
               <h3 className="font-heading font-bold text-2xl text-card-foreground pl-4">
-                SmartKlix
+                Smart&nbsp;Klix
               </h3>
             </div>
             <p className="text-muted-foreground leading-relaxed max-w-xs">
@@ -157,7 +157,7 @@ export default function Footer() {
         {/* Copyright Bar */}
         <div className="border-t border-card-foreground/10 pt-6 text-center">
           <p className="text-sm text-muted-foreground">
-            © {currentYear} SmartKlix. All rights reserved.
+            © {currentYear} Smart Klix. All rights reserved.
           </p>
         </div>
       </div>

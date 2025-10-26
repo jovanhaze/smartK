@@ -304,7 +304,7 @@ export default function FreeConsultation() {
               }}
               className="text-muted-foreground text-lg leading-relaxed"
             >
-              For a short time, SmartKlix is offering free one-on-one consultations. 
+              For a short time, Smart Klix is offering free one-on-one consultations. 
               We'll review your website, automations, and digital systems — and show you how to scale faster.
             </motion.p>
 
@@ -328,7 +328,7 @@ export default function FreeConsultation() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column - SmartKlix 3D Sphere */}
+          {/* Right Column - Smart Klix 3D Sphere */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}

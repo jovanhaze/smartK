@@ -378,7 +378,7 @@ export default function ContactUs() {
             </motion.form>
           </motion.div>
 
-          {/* Right Column - SmartKlix Sphere */}
+          {/* Right Column - Smart Klix Sphere */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}

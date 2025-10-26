@@ -103,7 +103,7 @@ export default function ServicesPreview() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
           >
-            From websites to full business automation — SmartKlix helps your brand run on autopilot.
+            From websites to full business automation — Smart Klix helps your brand run on autopilot.
           </motion.p>
         </div>
         
