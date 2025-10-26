@@ -183,12 +183,12 @@ function ValueCard({ value, index, isVisible, shouldAnimate }: ValueCardProps) {
       style={{ transitionDelay: `${delay}ms` }}
       data-testid={`card-value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <div className="h-full bg-white/95 backdrop-blur-lg border border-card-border rounded-2xl p-8 shadow-md hover-elevate active-elevate-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_8px_30px_rgba(244,180,0,0.25)]">
+      <div className="h-full bg-white/95 backdrop-blur-lg border border-card-border rounded-2xl p-8 shadow-md hover-elevate active-elevate-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-sidebar-primary/50 hover:shadow-[0_8px_30px_rgba(244,180,0,0.25)]">
         <div className="flex justify-center mb-6">
           <div className="relative">
-            <div className="absolute inset-0 rounded-full bg-primary/10 blur-xl opacity-50 group-hover:opacity-70 transition-opacity duration-300" />
-            <div className="relative w-20 h-20 rounded-full border-2 border-primary/30 flex items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10 icon-pulse-slow">
-              <Icon className="w-10 h-10 text-primary" strokeWidth={1.5} />
+            <div className="absolute inset-0 rounded-full bg-sidebar-primary/10 blur-xl opacity-50 group-hover:opacity-70 transition-opacity duration-300" />
+            <div className={`relative w-20 h-20 rounded-full border-2 border-sidebar-primary/30 flex items-center justify-center bg-gradient-to-br from-sidebar-primary/5 to-sidebar-primary/10 ${shouldAnimate ? 'icon-pulse-slow' : ''}`}>
+              <Icon className="w-10 h-10 text-sidebar-primary" strokeWidth={1.5} />
             </div>
           </div>
         </div>
