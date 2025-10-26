@@ -5,7 +5,6 @@ import USPGrid from "@/components/USPGrid";
 import WhyChooseSmartKlix from "@/components/WhyChooseSmartKlix";
 import HowSmartKlixWorks from "@/components/HowSmartKlixWorks";
 import FreeConsultation from "@/components/FreeConsultation";
-import ContactUs from "@/components/ContactUs";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -20,7 +19,6 @@ export default function HomePage() {
       <WhyChooseSmartKlix />
       <HowSmartKlixWorks />
       <FreeConsultation />
-      <ContactUs />
       <FAQAccordion />
       <CTASection
         title="Ready to Transform Your Business?"

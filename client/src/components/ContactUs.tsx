@@ -248,15 +248,16 @@ export default function ContactUs() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLocation('/contact');
+    // Form submission logic would go here (e.g., API call, success message)
+    console.log('Form submitted');
   };
 
   return (
     <section 
       ref={sectionRef}
-      id="contact-us"
+      id="contact-form"
       className="py-20 md:py-[100px] relative overflow-hidden"
-      data-testid="section-contact-us"
+      data-testid="section-contact-form"
     >
       <motion.div 
         className="absolute inset-0 -z-10 bg-gradient-to-b from-background to-muted/20"

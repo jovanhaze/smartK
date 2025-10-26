@@ -2,8 +2,7 @@ import { useEffect } from "react";
 import Header from "@/components/Header";
 import ContactHero from "@/components/ContactHero";
 import ContactInfoHours from "@/components/ContactInfoHours";
-import ContactForm from "@/components/ContactForm";
-import ContactInfo from "@/components/ContactInfo";
+import ContactUs from "@/components/ContactUs";
 import FAQAccordion from "@/components/FAQAccordion";
 import Footer from "@/components/Footer";
 
@@ -21,18 +20,7 @@ export default function ContactPage() {
       <Header />
       <ContactHero />
       <ContactInfoHours />
-      <section id="contact-form" className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-5 gap-8 max-w-6xl mx-auto">
-            <div className="md:col-span-3">
-              <ContactForm />
-            </div>
-            <div className="md:col-span-2">
-              <ContactInfo />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactUs />
       <FAQAccordion />
       <Footer />
     </div>
