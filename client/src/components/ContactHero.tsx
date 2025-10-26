@@ -36,12 +36,12 @@ export default function ContactHero() {
     <section 
       ref={sectionRef}
       id="contact-hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-[90px]"
       data-testid="section-contact-hero"
     >
       {/* Background with parallax effect */}
       <motion.div 
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 z-0"
         style={{ y: parallaxY }}
       >
         {/* Dark tech background - will be replaced with video later */}
