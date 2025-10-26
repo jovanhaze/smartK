@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import ServicesPreview from "@/components/ServicesPreview";
 import USPGrid from "@/components/USPGrid";
 import WhyChooseSmartKlix from "@/components/WhyChooseSmartKlix";
+import BrandPartnerCarousel from "@/components/BrandPartnerCarousel";
 import HowSmartKlixWorks from "@/components/HowSmartKlixWorks";
 import FreeConsultation from "@/components/FreeConsultation";
 import FAQAccordion from "@/components/FAQAccordion";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <ServicesPreview />
       <USPGrid />
       <WhyChooseSmartKlix />
+      <BrandPartnerCarousel />
       <HowSmartKlixWorks />
       <FreeConsultation />
       <FAQAccordion />
