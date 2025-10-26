@@ -1,19 +1,25 @@
+import { useEffect } from "react";
 import Header from "@/components/Header";
-import PageHeader from "@/components/PageHeader";
+import ContactHero from "@/components/ContactHero";
 import ContactForm from "@/components/ContactForm";
 import ContactInfo from "@/components/ContactInfo";
 import FAQAccordion from "@/components/FAQAccordion";
 import Footer from "@/components/Footer";
 
 export default function ContactPage() {
+  useEffect(() => {
+    document.title = "Contact Us | Smart Klix";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Get in touch with Smart Klix. Book a free consultation to discuss intelligent websites, automation, and digital systems that grow with your business.');
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <PageHeader
-        title="Let's Build Something Smart"
-        description="Ready to transform your business? Get started with a free consultation and discover how we can help you launch, automate, and grow."
-      />
-      <section className="py-20 bg-background">
+      <ContactHero />
+      <section id="contact-form" className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-5 gap-8 max-w-6xl mx-auto">
             <div className="md:col-span-3">
