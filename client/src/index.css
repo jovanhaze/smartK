@@ -635,6 +635,102 @@
     }
   }
 
+  /* AutomationSection Network Hub Animations */
+  .automation-node {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .automation-node:hover {
+    transform: scale(1.08);
+  }
+
+  .node-pulse {
+    animation: node-pulse 5s ease-in-out infinite;
+  }
+
+  .node-pulse-slow {
+    animation: node-pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes node-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  .line-pulse {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: line-pulse-flow 3s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes line-pulse-flow {
+    0% {
+      stroke-dashoffset: 300;
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  .particle-float {
+    animation: particle-float-up 20s linear infinite;
+  }
+
+  @keyframes particle-float-up {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.5;
+    }
+    90% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(50px);
+      opacity: 0;
+    }
+  }
+
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(45deg, transparent 48%, rgba(0, 168, 232, 0.1) 49%, rgba(0, 168, 232, 0.1) 51%, transparent 52%),
+      linear-gradient(-45deg, transparent 48%, rgba(244, 180, 0, 0.1) 49%, rgba(244, 180, 0, 0.1) 51%, transparent 52%);
+    background-size: 60px 60px;
+  }
+
+  /* Mobile performance optimization - disable animations on small screens */
+  @media (max-width: 767px) {
+    .node-pulse,
+    .node-pulse-slow,
+    .line-pulse,
+    .particle-float {
+      animation: none;
+    }
+
+    .automation-node:hover {
+      transform: none;
+    }
+
+    .bg-grid-pattern {
+      opacity: 0.05;
+    }
+  }
+
   /* Reduced motion for accessibility */
   @media (prefers-reduced-motion: reduce) {
     .animate-pulse-slow,
@@ -672,6 +768,17 @@
 
     .light-sweep {
       animation: none;
+    }
+
+    .node-pulse,
+    .node-pulse-slow,
+    .line-pulse,
+    .particle-float {
+      animation: none;
+    }
+
+    .automation-node:hover {
+      transform: none;
     }
   }
 }

@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import ServicesHero from "@/components/ServicesHero";
 import ServicesOverview from "@/components/ServicesOverview";
 import WebDevelopmentSection from "@/components/WebDevelopmentSection";
+import AutomationSection from "@/components/AutomationSection";
 import ProcessSteps from "@/components/ProcessSteps";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -13,6 +14,7 @@ export default function ServicesPage() {
       <ServicesHero />
       <ServicesOverview />
       <WebDevelopmentSection />
+      <AutomationSection />
       <ProcessSteps />
       <CTASection
         title="Ready to Transform Your Business?"
