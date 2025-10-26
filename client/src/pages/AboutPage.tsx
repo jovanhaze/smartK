@@ -12,38 +12,44 @@ export default function AboutPage() {
     {
       name: "Jovan Palomera",
       role: "Director of Strategy & Solutions",
-      bio: "Strategic visionary with over 8 years of experience helping businesses leverage technology for growth. Specializes in digital transformation and automation strategies.",
-      initials: "JP"
+      bio: "Strategic visionary with over 8 years of experience helping businesses leverage technology for growth.",
+      initials: "JP",
+      specialization: "Digital Transformation & Business Growth"
     },
     {
       name: "Christian De La Rosa",
       role: "Director of Operations",
-      bio: "Operations expert focused on delivering projects on time and exceeding client expectations. Ensures smooth processes from concept to completion.",
-      initials: "CD"
+      bio: "Operations expert focused on delivering projects on time and exceeding client expectations.",
+      initials: "CD",
+      specialization: "Project Management & Quality Assurance"
     },
     {
       name: "Sofia Martínez",
       role: "Lead Web Designer",
-      bio: "Creative designer with a passion for creating beautiful, functional websites that convert visitors into customers. Expert in modern design trends.",
-      initials: "SM"
+      bio: "Creative designer with a passion for creating beautiful, functional websites that convert visitors into customers.",
+      initials: "SM",
+      specialization: "UX/UI Design & Brand Identity"
     },
     {
       name: "Javier Torres",
       role: "Automation Engineer",
-      bio: "Technical specialist in AI and automation solutions. Builds custom workflows that save businesses time and increase efficiency.",
-      initials: "JT"
+      bio: "Technical specialist in AI and automation solutions that save businesses time and increase efficiency.",
+      initials: "JT",
+      specialization: "Specialized in GPT Integrations"
     },
     {
       name: "Andrea Gomez",
       role: "Client Success Manager",
-      bio: "Dedicated to ensuring every client achieves their goals. Provides ongoing support and guidance throughout your journey with Smart Klix.",
-      initials: "AG"
+      bio: "Dedicated to ensuring every client achieves their goals with ongoing support and guidance.",
+      initials: "AG",
+      specialization: "Client Relations & Support Excellence"
     },
     {
       name: "Diego Morales",
       role: "SEO & Content Strategist",
-      bio: "SEO expert focused on improving search rankings and driving organic traffic. Creates content strategies that attract and engage your target audience.",
-      initials: "DM"
+      bio: "SEO expert focused on improving search rankings and driving organic traffic for your business.",
+      initials: "DM",
+      specialization: "Search Engine Optimization & Analytics"
     }
   ];
 
