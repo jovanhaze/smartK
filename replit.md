@@ -10,6 +10,17 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**October 26, 2025 - Added BrandPartnerCarousel Component**
+- Created BrandPartnerCarousel component showcasing tech partner logos (ChatGPT, Zapier, WordPress, Webflow, Stripe, etc.)
+- Infinite horizontal scroll animation (40s duration) with pause-on-hover functionality
+- Grayscale-to-color hover transitions for partner logos using CSS filters
+- Optional gold pulse accent effect for visual interest
+- Scroll-triggered fade-up entrance animation
+- Integrated on HomePage (after WhyChooseSmartKlix) and ServicesPage (after BrandServicesSection)
+- Mobile optimizations: animations disabled <768px, logos shown in color with reduced opacity
+- Accessibility: prefers-reduced-motion support included
+- CSS animations: carousel-slide keyframe, partner-logo grayscale filters, gold-pulse glow
+
 **October 26, 2025 - Enhanced CTA Section**
 - Updated CTASection component with dark gradient background and premium animations
 - Dark navy gradient (from-[#0D1B2A] via-[#1a2f45] to-[#0D1B2A])
