@@ -54,8 +54,8 @@ function ParticleNetwork() {
 
         .particle {
           position: absolute;
-          width: 10px;
-          height: 10px;
+          width: 14px;
+          height: 14px;
           border-radius: 50%;
           transform: translate(-50%, -50%);
           animation: particleFloat 6s ease-in-out infinite;
@@ -63,12 +63,12 @@ function ParticleNetwork() {
 
         .particle.gold {
           background: radial-gradient(circle, #F4B400 0%, #FFD95A 80%);
-          box-shadow: 0 0 8px rgba(244, 180, 0, 0.6);
+          box-shadow: 0 0 16px rgba(244, 180, 0, 0.8), 0 0 24px rgba(244, 180, 0, 0.4);
         }
 
         .particle.blue {
           background: radial-gradient(circle, #60A5FA 0%, #93C5FD 80%);
-          box-shadow: 0 0 8px rgba(96, 165, 250, 0.4);
+          box-shadow: 0 0 16px rgba(96, 165, 250, 0.7), 0 0 24px rgba(96, 165, 250, 0.3);
         }
 
         @keyframes particleFloat {
@@ -91,17 +91,17 @@ function ParticleNetwork() {
         }
 
         .connection {
-          stroke: rgba(244, 180, 0, 0.2);
-          stroke-width: 1;
+          stroke: rgba(244, 180, 0, 0.45);
+          stroke-width: 1.5;
           animation: connectionPulse 4s ease-in-out infinite;
         }
 
         @keyframes connectionPulse {
           0%, 100% {
-            opacity: 0.3;
+            opacity: 0.5;
           }
           50% {
-            opacity: 0.6;
+            opacity: 0.85;
           }
         }
 
