@@ -16,8 +16,8 @@ export default function Header() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <nav className="container mx-auto px-4 h-[70px] flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border shadow-sm transition-all duration-300">
+      <nav className="container mx-auto px-4 lg:px-20 h-[90px] flex items-center justify-between">
         <Link 
           href="/" 
           className="flex items-center hover-elevate rounded-md px-2 py-1" 
@@ -32,17 +32,18 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => (
             <li key={link.path}>
               <Link 
                 href={link.path}
-                className={`font-medium transition-colors relative pb-1 ${
+                className={`text-[17px] font-medium tracking-wide transition-all duration-300 relative pb-1 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-primary after:rounded-full after:transition-transform after:duration-300 after:origin-left ${
                   location === link.path
-                    ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-sidebar-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "text-foreground after:scale-x-100"
+                    : "text-muted-foreground hover:text-foreground after:scale-x-0"
                 }`}
                 data-testid={`link-${link.label.toLowerCase()}`}
+                style={{ letterSpacing: '0.02em' }}
               >
                 {link.label}
               </Link>
@@ -63,8 +64,8 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="absolute top-[70px] left-0 right-0 bg-background border-b border-border md:hidden">
-            <ul className="flex flex-col p-4 gap-2">
+          <div className="absolute top-[90px] left-0 right-0 bg-background border-b border-border md:hidden shadow-lg backdrop-blur-md">
+            <ul className="flex flex-col p-6 gap-2">
               {navLinks.map((link) => (
                 <li key={link.path}>
                   <Link 
