@@ -15,12 +15,10 @@ type Node3D = {
 function MissionSphere() {
   const [nodes, setNodes] = useState<Node3D[]>([]);
   const [currentLabelIndex, setCurrentLabelIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const animationRef = useRef<number>();
   const sectionRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useRef(
-    typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const labelIntervalRef = useRef<NodeJS.Timeout>();
 
   const labels = [
     "Website Development",
@@ -31,8 +29,10 @@ function MissionSphere() {
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     
-    const handleChange = () => {
-      prefersReducedMotion.current = mediaQuery.matches;
+    setReducedMotion(mediaQuery.matches);
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setReducedMotion(e.matches);
     };
 
     mediaQuery.addEventListener("change", handleChange);
@@ -43,12 +43,24 @@ function MissionSphere() {
   }, []);
 
   useEffect(() => {
-    const labelInterval = setInterval(() => {
+    if (reducedMotion) {
+      if (labelIntervalRef.current) {
+        clearInterval(labelIntervalRef.current);
+        labelIntervalRef.current = undefined;
+      }
+      return;
+    }
+
+    labelIntervalRef.current = setInterval(() => {
       setCurrentLabelIndex((prev) => (prev + 1) % labels.length);
     }, 5000);
 
-    return () => clearInterval(labelInterval);
-  }, []);
+    return () => {
+      if (labelIntervalRef.current) {
+        clearInterval(labelIntervalRef.current);
+      }
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const generateSphereNodes = (): Node3D[] => {
@@ -84,7 +96,7 @@ function MissionSphere() {
     const initialNodes = generateSphereNodes();
     setNodes(initialNodes);
 
-    if (prefersReducedMotion.current) {
+    if (reducedMotion) {
       const staticNodes = initialNodes.map(node => ({
         ...node,
         x: node.originalX * 100,
@@ -94,6 +106,11 @@ function MissionSphere() {
       }));
       staticNodes.sort((a, b) => a.z - b.z);
       setNodes(staticNodes);
+      
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+        animationRef.current = undefined;
+      }
       return;
     }
 
@@ -149,7 +166,7 @@ function MissionSphere() {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, []);
+  }, [reducedMotion]);
 
   const connections = nodes.flatMap((node1, i) =>
     nodes.slice(i + 1).map((_, j) => {
@@ -169,7 +186,7 @@ function MissionSphere() {
     offset: ["start end", "end start"]
   });
 
-  const sphereY = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  const sphereY = useTransform(scrollYProgress, [0, 1], reducedMotion ? [0, 0] : [50, -50]);
 
   return (
     <div ref={sectionRef} className="relative w-full h-[500px] flex items-center justify-center">
